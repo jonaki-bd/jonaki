@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জোনাকি — সাত অচেনা হাত ঘুরে তোমার কথাটা ফিরে আসবে</title>
+<meta name="description" content="না-বলা কথাটা সাত শব্দে লিখে জোনাকি ছেড়ে দাও। সাত জেলার সাতজন অচেনা মানুষের হাত ঘুরে সেটা কবিতা হয়ে ফিরে আসবে।">
+<style>
+  :root{
+    --bg:#070b1d; --bg2:#0d1330; --card:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.12); --text:#f4f1e6; --muted:#b9bcd6;
+    --gold:#ffd166; --gold2:#ffb703; --green:#7bf1a8; --pink:#ff8fab;
+    --blue:#7cc7ff; --purple:#c39bff; --radius:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); min-height:100vh;
+    font-family:"Noto Sans Bengali","Hind Siliguri","Baloo Da 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(255,209,102,.14), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(124,199,255,.12), transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 55%);
+  }
+  #fireflies{position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0}
+  .wrap{position:relative; z-index:1; max-width:580px; margin:0 auto; padding:22px 16px 64px}
+  header{text-align:center; padding:10px 0 4px}
+  .logo{font-size:52px; font-weight:800; letter-spacing:.5px; line-height:1.1;
+    background:linear-gradient(92deg,#fff3c4,var(--gold) 45%,var(--gold2));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-shadow:0 0 42px rgba(255,209,102,.0)}
+  .tagline{color:var(--muted); font-size:16px; margin:6px auto 0; max-width:420px; line-height:1.65}
+  .stats{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px}
+  .pill{background:var(--card); border:1px solid var(--line); border-radius:999px;
+    padding:7px 14px; font-size:13.5px; color:var(--muted)}
+  .pill b{color:var(--gold); font-size:15px}
+  .demo-banner{display:none; margin:14px auto 0; max-width:460px; text-align:center;
+    background:rgba(255,209,102,.12); border:1px dashed rgba(255,209,102,.55);
+    color:#ffe9b0; border-radius:14px; padding:9px 14px; font-size:14px; line-height:1.6}
+  .map-card{margin-top:18px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:10px 6px 2px; backdrop-filter:blur(6px)}
+  .map-card svg{width:100%; height:auto; display:block}
+  .map-caption{text-align:center; color:var(--muted); font-size:13px; padding:2px 12px 12px; line-height:1.6}
+  nav.tabs{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:18px 0 14px;
+    position:sticky; top:10px; z-index:5}
+  nav.tabs button{appearance:none; border:1px solid var(--line); cursor:pointer;
+    background:rgba(13,19,48,.88); color:var(--muted); border-radius:16px;
+    padding:13px 4px; font:inherit; font-size:15.5px; font-weight:700; transition:.2s}
+  nav.tabs button.active{background:linear-gradient(180deg,#ffe29a,var(--gold));
+    color:#3a2a00; border-color:transparent; box-shadow:0 6px 24px rgba(255,183,3,.35)}
+  .view{display:none}
+  .view.active{display:block; animation:fade .35s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px 18px; backdrop-filter:blur(6px)}
+  .card h2{margin:0 0 6px; font-size:22px}
+  .card p.hint{margin:0 0 16px; color:var(--muted); line-height:1.7; font-size:15px}
+  label{display:block; font-size:14px; color:var(--muted); margin:16px 0 7px; font-weight:700}
+  select,textarea,input[type=text]{width:100%; font:inherit; color:var(--text);
+    background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:14px;
+    padding:13px 14px; outline:none}
+  select:focus,textarea:focus{border-color:var(--gold)}
+  textarea{resize:vertical; min-height:74px; font-size:17px; line-height:1.6}
+  .counter{text-align:right; font-size:13px; color:var(--muted); margin-top:6px}
+  .counter.over{color:#ff8f8f; font-weight:700}
+  .moods{display:flex; gap:10px}
+  .mood{width:44px; height:44px; border-radius:50%; border:2px solid transparent; cursor:pointer;
+    position:relative; transition:.15s}
+  .mood::after{content:""; position:absolute; inset:13px; border-radius:50%; background:#fff8e1;
+    box-shadow:0 0 18px 6px currentColor}
+  .mood[data-mood=gold]{color:var(--gold)} .mood[data-mood=green]{color:var(--green)}
+  .mood[data-mood=pink]{color:var(--pink)} .mood[data-mood=blue]{color:var(--blue)}
+  .mood[data-mood=purple]{color:var(--purple)}
+  .mood.sel{border-color:#fff; transform:scale(1.12)}
+  .routes{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
+  .route{appearance:none; font:inherit; cursor:pointer; border-radius:14px; padding:12px 4px;
+    background:rgba(0,0,0,.28); border:1px solid var(--line); color:var(--muted); font-weight:700}
+  .route.sel{background:rgba(255,209,102,.18); border-color:var(--gold); color:#ffe9b0}
+  .btn{display:block; width:100%; margin-top:20px; appearance:none; border:0; cursor:pointer;
+    font:inherit; font-size:17px; font-weight:800; padding:16px; border-radius:16px;
+    background:linear-gradient(180deg,#ffe29a,var(--gold2)); color:#3a2a00;
+    box-shadow:0 10px 30px rgba(255,183,3,.35); transition:.15s}
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.45; box-shadow:none; cursor:not-allowed}
+  .btn.ghost{background:transparent; color:var(--gold); border:1px solid rgba(255,209,102,.5);
+    box-shadow:none; font-size:15px; padding:13px}
+  .btn.small{width:auto; display:inline-block; padding:10px 18px; font-size:14.5px; margin-top:12px}
+  .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
+  .lines{list-style:none; margin:14px 0 0; padding:0}
+  .lines li{display:flex; gap:12px; padding:11px 2px; border-bottom:1px dashed rgba(255,255,255,.09)}
+  .lines li:last-child{border-bottom:0}
+  .dot{flex:0 0 auto; width:12px; height:12px; margin-top:7px; border-radius:50%;
+    background:var(--gold); box-shadow:0 0 14px 3px rgba(255,209,102,.65)}
+  .lines .where{font-size:12.5px; color:var(--muted)}
+  .lines .what{font-size:17px; line-height:1.55}
+  .progress{display:flex; gap:7px; justify-content:center; margin:14px 0 4px}
+  .progress span{width:13px; height:13px; border-radius:50%; border:1px solid rgba(255,209,102,.6)}
+  .progress span.on{background:var(--gold); box-shadow:0 0 12px 2px rgba(255,209,102,.7)}
+  .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+  .chip{font-size:13px; padding:5px 11px; border-radius:999px;
+    background:rgba(255,209,102,.13); border:1px solid rgba(255,209,102,.35); color:#ffe9b0}
+  .status{text-align:center; color:var(--muted); line-height:1.7; margin-top:10px}
+  .status b{color:var(--text)}
+  .poem{margin-top:18px; border-radius:var(--radius); padding:26px 22px; text-align:center;
+    background:linear-gradient(165deg,rgba(255,209,102,.16),rgba(124,199,255,.10) 60%,rgba(195,155,255,.14));
+    border:1px solid rgba(255,209,102,.45)}
+  .poem .moon{font-size:30px}
+  .poem h3{margin:6px 0 14px; font-size:20px; color:#ffe9b0}
+  .poem p{margin:7px 0; font-size:18.5px; line-height:1.65}
+  .poem .route-line{margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.8}
+  .empty{text-align:center; color:var(--muted); line-height:1.8; padding:18px 6px}
+  .secret-box{margin-top:16px; font-size:13px; color:var(--muted); line-height:1.7;
+    border:1px dashed var(--line); border-radius:14px; padding:12px 14px; word-break:break-all}
+  .secret-box code{color:#ffe9b0}
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:20;
+    background:#1b2350; color:var(--text); border:1px solid rgba(255,209,102,.5);
+    padding:13px 20px; border-radius:14px; font-size:15px; opacity:0; pointer-events:none;
+    transition:.3s; max-width:90vw; text-align:center; box-shadow:0 14px 40px rgba(0,0,0,.5)}
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  footer{text-align:center; color:var(--muted); font-size:13px; line-height:1.8; margin-top:34px}
+  @media (max-width:420px){ .logo{font-size:44px} .card{padding:18px 15px} }
+</style>
+</head>
+<body>
+<canvas id="fireflies" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="logo">জোনাকি</div>
+    <p class="tagline">তোমার না-বলা কথাটা সাতজন অচেনা মানুষের হাত ঘুরে কবিতা হয়ে ফিরে আসবে।</p>
+    <div class="stats">
+      <span class="pill">আজ রাতে জ্বলেছে <b id="stat-lit">—</b> / ৬৪ জেলা</span>
+      <span class="pill">মোট জোনাকি <b id="stat-total">—</b></span>
+    </div>
+    <div class="demo-banner" id="demo-banner">
+      ডেমো মোড চলছে — অচেনা মানুষগুলো সাজানো। আসল সার্ভার যুক্ত হলে সত্যিকারের মানুষ লাইন যোগ করবে।
+    </div>
+  </header>
+
+  <section class="map-card" aria-label="বাংলাদেশের মানচিত্র">
+    <svg id="bd-map" viewBox="0 0 400 460" role="img" aria-label="রাতের বাংলাদেশ, জ্বলজ্বলে জেলা">
+      <defs>
+        <radialGradient id="mapGlow" cx="50%" cy="42%" r="65%">
+          <stop offset="0%" stop-color="#23306e"/><stop offset="100%" stop-color="#111a42"/>
+        </radialGradient>
+        <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <!-- বাংলাদেশের সরলীকৃত আকৃতি -->
+      <path d="M95,58 L148,36 L204,46 L246,30 L286,54 L330,70 L346,104 L324,134 L341,164
+               L319,204 L336,250 L356,320 L346,402 L321,396 L301,341 L276,316 L231,331
+               L186,321 L141,336 L106,316 L96,271 L76,231 L86,181 L66,141 L76,96 Z"
+            fill="url(#mapGlow)" stroke="rgba(255,209,102,.45)" stroke-width="1.6" stroke-linejoin="round"/>
+      <polyline id="route-line" fill="none" stroke="#ffd166" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7" filter="url(#soft)"/>
+      <g id="map-dots"></g>
+      <circle id="fly-dot" r="6" fill="#fff3c4" filter="url(#soft)" style="display:none"/>
+    </svg>
+    <div class="map-caption" id="map-caption">প্রতিটা আলো একটা জেলা। তোমার জোনাকি কোন পথে যাবে, কেউ জানে না।</div>
+  </section>
+
+  <nav class="tabs" aria-label="মূল মেনু">
+    <button type="button" data-view="write" class="active">✦ জোনাকি ছাড়ো</button>
+    <button type="button" data-view="catch">✦ জোনাকি ধরো</button>
+    <button type="button" data-view="mine">✦ আমার জোনাকি</button>
+  </nav>
+
+  <!-- লেখার পর্দা -->
+  <section class="view active" id="view-write">
+    <div class="card">
+      <h2>না-বলা কথাটা ছেড়ে দাও</h2>
+      <p class="hint">সর্বোচ্চ <b>৭ শব্দে</b> লিখো। নাম নেই, প্রোফাইল নেই। ছয়জন অচেনা মানুষ ছয় জেলা থেকে এক লাইন করে যোগ করবে — তারপর কবিতাটা তোমার কাছে ফিরবে।</p>
+      <label for="write-district">তুমি কোন জেলা থেকে ছাড়ছো?</label>
+      <select id="write-district"></select>
+      <label>জোনাকির রঙ বেছে নাও</label>
+      <div class="moods" id="moods" role="radiogroup" aria-label="জোনাকির রঙ">
+        <button type="button" class="mood sel" data-mood="gold" aria-label="সোনালি"></button>
+        <button type="button" class="mood" data-mood="green" aria-label="সবুজ"></button>
+        <button type="button" class="mood" data-mood="pink" aria-label="গোলাপি"></button>
+        <button type="button" class="mood" data-mood="blue" aria-label="নীল"></button>
+        <button type="button" class="mood" data-mood="purple" aria-label="বেগুনি"></button>
+      </div>
+      <label for="write-text">তোমার না-বলা কথা</label>
+      <textarea id="write-text" maxlength="120" placeholder="যেমন: মা, এবার ঈদে বাড়ি ফিরতে পারবো না"></textarea>
+      <div class="counter" id="write-counter">০ / ৭ শব্দ</div>
+      <input class="hp" type="text" id="write-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="button" class="btn" id="write-btn">জোনাকি ছেড়ে দাও ✦</button>
+    </div>
+  </section>
+
+  <!-- ধরার পর্দা -->
+  <section class="view" id="view-catch">
+    <div class="card">
+      <h2>কারো জোনাকি ধরো</h2>
+      <p class="hint">অচেনা কারো না-বলা কথা তোমার জেলায় এসেছে। সর্বোচ্চ <b>৫ শব্দে</b> এক লাইন যোগ করে আবার উড়িয়ে দাও। ধরার পর ১০ মিনিট সময় পাবে।</p>
+      <label for="catch-district">তুমি কোন জেলা থেকে ধরছো?</label>
+      <select id="catch-district"></select>
+      <button type="button" class="btn" id="claim-btn">একটা জোনাকি ধরো</button>
+      <div id="claimed-box" style="display:none">
+        <div class="progress" id="claim-progress"></div>
+        <ul class="lines" id="claim-lines"></ul>
+        <label for="catch-text">তোমার লাইন (সর্বোচ্চ ৫ শব্দ)</label>
+        <textarea id="catch-text" maxlength="90" placeholder="যেমন: বৃষ্টি শেষে আকাশ পরিষ্কার হয়"></textarea>
+        <div class="counter" id="catch-counter">০ / ৫ শব্দ</div>
+        <label>পরের পথ কোনটা হবে?</label>
+        <div class="routes" id="routes">
+          <button type="button" class="route" data-route="নদী">🌊 নদী</button>
+          <button type="button" class="route sel" data-route="মাঠ">🌾 মাঠ</button>
+          <button type="button" class="route" data-route="শহর">🏙️ শহর</button>
+        </div>
+        <input class="hp" type="text" id="catch-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="button" class="btn" id="add-btn">লাইন যোগ করে উড়িয়ে দাও</button>
+        <button type="button" class="btn ghost" id="report-btn">এই লেখাটা আপত্তিকর — রিপোর্ট করো</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- আমার জোনাকি -->
+  <section class="view" id="view-mine">
+    <div class="card">
+      <h2>আমার জোনাকির যাত্রা</h2>
+      <div id="mine-box"><div class="empty">এখনো কোনো জোনাকি ছাড়োনি।<br>প্রথম কথাটা ছেড়ে দাও।</div></div>
+      <button type="button" class="btn ghost" id="refresh-btn">↻ এখন কোথায় আছে দেখো</button>
+      <div class="secret-box">
+        তোমার গোপন কোড (অন্য ফোনে যাত্রা দেখতে লাগবে, কাউকে দিও না):<br>
+        <code id="secret-code"></code>
+        <button type="button" class="btn ghost small" id="copy-secret">কোড কপি করো</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    জোনাকি — নাম ছাড়া, প্রোফাইল ছাড়া, শুধু কথা আর আলো।<br>
+    ব্যক্তিগত তথ্য, ফোন নম্বর বা লিংক লিখো না।
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ================= ধ্রুবক ================= */
+var DISTRICTS = ['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','টাঙ্গাইল','কিশোরগঞ্জ','মানিকগঞ্জ','মুন্সীগঞ্জ','নরসিংদী',
+'ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','ময়মনসিংহ','জামালপুর','নেত্রকোণা','শেরপুর',
+'চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','ফেনী','খাগড়াছড়ি','লক্ষ্মীপুর','নোয়াখালী',
+'রাঙামাটি','বান্দরবান','রাজশাহী','বগুড়া','জয়পুরহাট','নওগাঁ','নাটোর','চাঁপাইনবাবগঞ্জ','পাবনা','সিরাজগঞ্জ',
+'খুলনা','বাগেরহাট','চুয়াডাঙ্গা','যশোর','ঝিনাইদহ','কুষ্টিয়া','মাগুরা','মেহেরপুর','নড়াইল','সাতক্ষীরা',
+'বরিশাল','বরগুনা','ভোলা','ঝালকাঠি','পটুয়াখালী','পিরোজপুর','সিলেট','হবিগঞ্জ','মৌলভীবাজার','সুনামগঞ্জ',
+'রংপুর','দিনাজপুর','গাইবান্ধা','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','পঞ্চগড়','ঠাকুরগাঁও'];
+
+/* মানচিত্রে বড় জেলাগুলোর অবস্থান (SVG viewBox 400×460 অনুযায়ী) */
+var COORDS = {'রংপুর':[128,72],'দিনাজপুর':[105,95],'রাজশাহী':[105,150],'বগুড়া':[155,125],
+'ময়মনসিংহ':[218,128],'সিলেট':[308,102],'ঢাকা':[208,205],'গাজীপুর':[205,178],'কুমিল্লা':[268,222],
+'চট্টগ্রাম':[302,282],'কক্সবাজার':[332,378],'খুলনা':[132,298],'বরিশাল':[208,302],'যশোর':[118,258],
+'কুষ্টিয়া':[128,205],'টাঙ্গাইল':[180,162],'নোয়াখালী':[278,262],'রাঙামাটি':[330,240],
+'বান্দরবান':[322,315],'পটুয়াখালী':[205,335],'সাতক্ষীরা':[105,300],'হবিগঞ্জ':[278,145],
+'জামালপুর':[205,105],'পাবনা':[150,180],'নারায়ণগঞ্জ':[222,218],'ফরিদপুর':[172,232]};
+
+var MOOD_COLORS = {gold:'#ffd166', green:'#7bf1a8', pink:'#ff8fab', blue:'#7cc7ff', purple:'#c39bff'};
+var API_URL = (typeof JONAKI_API_URL === 'string') ? JONAKI_API_URL.trim() : '';
+var DEMO = !API_URL || API_URL.indexOf('PASTE') >= 0;
+var TOTAL = 7;
+
+/* ================= ছোট সাহায্যকারী ================= */
+function $(id){ return document.getElementById(id); }
+function bnNum(n){ return String(n).replace(/\d/g, function(d){ return '০১২৩৪৫৬৭৮৯'[d]; }); }
+function wordCount(t){ t = (t||'').trim(); return t ? t.split(/\s+/).length : 0; }
+function esc(s){ return String(s||'').replace(/[&<>"']/g, function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){
+  var el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove('show'); }, 3400);
+}
+function randomCode(len){
+  var chars = 'abcdefghjkmnpqrstuvwxyz23456789', out = '';
+  var buf = new Uint32Array(len); crypto.getRandomValues(buf);
+  for (var i=0;i<len;i++) out += chars[buf[i] % chars.length];
+  return out;
+}
+/* সাইনআপ নেই: গোপন কোড এই ফোনের localStorage-এ থাকে */
+var SECRET = localStorage.getItem('jonaki_secret');
+if (!SECRET){ SECRET = 'jnk-' + randomCode(24); localStorage.setItem('jonaki_secret', SECRET); }
+var CLIENT_ID = localStorage.getItem('jonaki_client');
+if (!CLIENT_ID){ CLIENT_ID = 'c-' + randomCode(16); localStorage.setItem('jonaki_client', CLIENT_ID); }
+$('secret-code').textContent = SECRET;
+
+function api(action, payload){
+  payload = payload || {};
+  payload.action = action;
+  payload.client_id = CLIENT_ID;
+  return fetch(API_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'text/plain;charset=utf-8'}, /* preflight এড়াতে */
+    body: JSON.stringify(payload)
+  }).then(function(r){ return r.json(); }).then(function(data){
+    if (!data.ok) throw new Error(data.error || 'কিছু একটা ভুল হয়েছে');
+    return data;
+  });
+}
+
+/* ================= মানচিত্র ================= */
+function drawMapDots(){
+  var g = $('map-dots'), html = '';
+  Object.keys(COORDS).forEach(function(d){
+    var p = COORDS[d];
+    html += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" fill="#ffd166" opacity=".55" filter="url(#soft)">'
+          + '<animate attributeName="opacity" values=".25;.85;.25" dur="'+(2.4+Math.random()*2.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>';
+  });
+  g.innerHTML = html;
+}
+function drawRoute(route, mood){
+  var pts = (route||[]).map(function(s){ return COORDS[s.district]; }).filter(Boolean);
+  var line = $('route-line'), fly = $('fly-dot');
+  line.setAttribute('points', pts.map(function(p){ return p.join(','); }).join(' '));
+  line.setAttribute('stroke', MOOD_COLORS[mood] || MOOD_COLORS.gold);
+  if (pts.length){
+    var last = pts[pts.length-1];
+    fly.setAttribute('cx', last[0]); fly.setAttribute('cy', last[1]);
+    fly.setAttribute('fill', MOOD_COLORS[mood] || MOOD_COLORS.gold);
+    fly.style.display = '';
+  } else fly.style.display = 'none';
+  if (route && route.length){
+    $('map-caption').textContent = 'যাত্রাপথ: ' + route.map(function(s){ return s.district; }).join(' → ');
+  }
+}
+
+/* পেছনের ভাসমান জোনাকি */
+(function fireflies(){
+  var cv = $('fireflies'), ctx = cv.getContext('2d'), W, H, bugs = [];
+  function resize(){
+    W = cv.width = innerWidth; H = cv.height = innerHeight;
+    bugs = [];
+    for (var i=0;i<Math.min(70, W/9);i++) bugs.push({
+      x:Math.random()*W, y:Math.random()*H, r:.8+Math.random()*1.9,
+      vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.16, ph:Math.random()*6.28
+    });
+  }
+  addEventListener('resize', resize); resize();
+  (function tick(t){
+    ctx.clearRect(0,0,W,H);
+    bugs.forEach(function(b){
+      b.x += b.vx + Math.sin(t/1600 + b.ph)*.12;
+      b.y += b.vy + Math.cos(t/1900 + b.ph)*.09;
+      if (b.x<-8) b.x=W+8; if (b.x>W+8) b.x=-8;
+      if (b.y<-8) b.y=H+8; if (b.y>H+8) b.y=-8;
+      var glow = .35 + .65*Math.abs(Math.sin(t/900 + b.ph));
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,209,102,'+(.75*glow)+')';
+      ctx.shadowColor = 'rgba(255,183,3,.9)'; ctx.shadowBlur = 12*glow;
+      ctx.arc(b.x, b.y, b.r, 0, 6.29); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(tick);
+  })(0);
+})();
+
+/* ================= পর্দা বদল ================= */
+document.querySelectorAll('nav.tabs button').forEach(function(btn){
+  btn.addEventListener('click', function(){ showView(btn.dataset.view); });
+});
+function showView(name){
+  document.querySelectorAll('nav.tabs button').forEach(function(b){
+    b.classList.toggle('active', b.dataset.view === name);
+  });
+  document.querySelectorAll('.view').forEach(function(v){
+    v.classList.toggle('active', v.id === 'view-' + name);
+  });
+  if (name === 'mine') loadMine(false);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* ================= ফর্ম সাজানো ================= */
+function fillDistricts(sel){
+  sel.innerHTML = DISTRICTS.map(function(d){
+    return '<option value="'+esc(d)+'">'+esc(d)+'</option>';
+  }).join('');
+  var saved = localStorage.getItem('jonaki_district');
+  if (saved && DISTRICTS.indexOf(saved) >= 0) sel.value = saved;
+}
+fillDistricts($('write-district')); fillDistricts($('catch-district'));
+['write-district','catch-district'].forEach(function(id){
+  $(id).addEventListener('change', function(){
+    localStorage.setItem('jonaki_district', $(id).value);
+    $('write-district').value = $('catch-district').value = $(id).value;
+  });
+});
+
+var selectedMood = 'gold', selectedRoute = 'মাঠ';
+document.querySelectorAll('.mood').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.mood').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel'); selectedMood = b.dataset.mood;
+  });
+});
+document.querySelectorAll('.route').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.route').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel'); selectedRoute = b.dataset.route;
+  });
+});
+
+function bindCounter(textareaId, counterId, max){
+  var ta = $(textareaId), c = $(counterId);
+  function update(){
+    var n = wordCount(ta.value);
+    c.textContent = bnNum(n) + ' / ' + bnNum(max) + ' শব্দ';
+    c.classList.toggle('over', n > max);
+  }
+  ta.addEventListener('input', update); update();
+  return update;
+}
+var refreshWriteCounter = bindCounter('write-text', 'write-counter', 7);
+var refreshCatchCounter = bindCounter('catch-text', 'catch-counter', 5);
+
+/* ================= হিসাব (stats) ================= */
+function loadStats(){
+  if (DEMO){
+    $('stat-lit').textContent = bnNum(47);
+    $('stat-total').textContent = bnNum(1284);
+    return;
+  }
+  api('stats').then(function(data){
+    $('stat-lit').textContent = bnNum(data.stats.lit_districts_tonight);
+    $('stat-total').textContent = bnNum(data.stats.total_fireflies);
+  }).catch(function(){ /* হিসাব না এলে চুপ থাকো */ });
+}
+if (DEMO) $('demo-banner').style.display = 'block';
+drawMapDots(); loadStats();
+
+/* ================= ডেমো মোডের সাজানো অচেনা ================= */
+var DEMO_POOL = [
+  {district:'সিলেট', text:'বৃষ্টি শেষে আকাশ পরিষ্কার হয়'},
+  {district:'খুলনা', text:'নদীও একদিন সাগরে পৌঁছায়'},
+  {district:'রংপুর', text:'শীতের রাতেও তারা জ্বলে'},
+  {district:'চট্টগ্রাম', text:'পাহাড় জানে অপেক্ষার মানে'},
+  {district:'বরিশাল', text:'নৌকা ভাসে, মনও ভাসুক'},
+  {district:'রাজশাহী', text:'আমের মুকুলে নতুন শুরু'},
+  {district:'কুমিল্লা', text:'ভোর হবেই, একটু অপেক্ষা'},
+  {district:'ঢাকা', text:'শহর ঘুমায়, স্বপ্ন জাগে'}
+];
+var demoTimer = null;
+function demoMine(){
+  try { return JSON.parse(localStorage.getItem('jonaki_demo_mine') || 'null'); }
+  catch(e){ return null; }
+}
+function saveDemoMine(f){ localStorage.setItem('jonaki_demo_mine', JSON.stringify(f)); }
+
+/* ================= জোনাকি ছাড়া ================= */
+$('write-btn').addEventListener('click', function(){
+  var district = $('write-district').value;
+  var text = $('write-text').value.trim();
+  if (!text) return toast('আগে না-বলা কথাটা লিখো');
+  if (wordCount(text) > 7) return toast('সর্বোচ্চ ৭ শব্দ লেখা যাবে');
+
+  if (DEMO){
+    var pool = DEMO_POOL.filter(function(p){ return p.district !== district; });
+    var f = { id:'demo-'+Date.now(), start_district:district, mood:selectedMood,
+      status:'waiting', step:1, total_lines:TOTAL,
+      route:[{district:district, via:null}],
+      lines:[{district:district, text:text}],
+      _pool: pool.slice(0, 6) };
+    saveDemoMine(f);
+    $('write-text').value = ''; refreshWriteCounter();
+    toast('জোনাকি উড়ে গেল ✦');
+    showView('mine');
+    return;
+  }
+
+  var btn = $('write-btn'); btn.disabled = true; btn.textContent = 'উড়িয়ে দিচ্ছি…';
+  api('create', { district:district, mood:selectedMood, text:text,
+                  secret:SECRET, hp:$('write-hp').value })
+    .then(function(data){
+      localStorage.setItem('jonaki_my_id', data.firefly.id);
+      $('write-text').value = ''; refreshWriteCounter();
+      toast('জোনাকি উড়ে গেল ✦');
+      loadStats(); showView('mine');
+    })
+    .catch(function(err){ toast(err.message); })
+    .then(function(){ btn.disabled = false; btn.textContent = 'জোনাকি ছেড়ে দাও ✦'; });
+});
+
+/* ================= জোনাকি ধরা ================= */
+var claimed = null;
+$('claim-btn').addEventListener('click', function(){
+  var district = $('catch-district').value;
+  if (DEMO){
+    claimed = { id:'demo-catch', claim_token:'demo', status:'claimed', mood:'gold',
+      route:[{district:'ঢাকা',via:null},{district:'সিলেট',via:'নদী'},{district:'খুলনা',via:'মাঠ'}],
+      lines:[{district:'ঢাকা',text:'বাবা, তোমার মতো হতে পারলাম না'},
+             {district:'সিলেট',text:'বৃষ্টি শেষে আকাশ পরিষ্কার হয়'},
+             {district:'খুলনা',text:'নদীও একদিন সাগরে পৌঁছায়'}],
+      total_lines:TOTAL };
+    if (claimed.route.some(function(s){ return s.district === district; })){
+      toast('ডেমো জোনাকিটা এই জেলা ঘুরে গেছে — অন্য জেলা বেছে ধরো');
+      claimed = null; return;
+    }
+    renderClaimed(); return;
+  }
+  var btn = $('claim-btn'); btn.disabled = true; btn.textContent = 'খুঁজছি…';
+  api('claim', { district:district, secret:SECRET })
+    .then(function(data){
+      if (!data.firefly) return toast(data.message || 'এখন ধরার মতো জোনাকি নেই');
+      claimed = data.firefly;
+      renderClaimed();
+      toast('ধরেছো! ১০ মিনিটের মধ্যে লাইন যোগ করো');
+    })
+    .catch(function(err){ toast(err.message); })
+    .then(function(){ btn.disabled = false; btn.textContent = 'একটা জোনাকি ধরো'; });
+});
+
+function renderClaimed(){
+  $('claimed-box').style.display = 'block';
+  $('claim-progress').innerHTML = progressHtml(claimed.lines.length);
+  $('claim-lines').innerHTML = linesHtml(claimed.lines);
+  drawRoute(claimed.route, claimed.mood);
+  $('catch-text').focus();
+}
+
+$('add-btn').addEventListener('click', function(){
+  if (!claimed) return toast('আগে একটা জোনাকি ধরো');
+  var text = $('catch-text').value.trim();
+  if (!text) return toast('তোমার লাইনটা লিখো');
+  if (wordCount(text) > 5) return toast('সর্বোচ্চ ৫ শব্দ লেখা যাবে');
+
+  if (DEMO){
+    claimed = null;
+    $('claimed-box').style.display = 'none';
+    $('catch-text').value = ''; refreshCatchCounter();
+    toast('ধন্যবাদ ✦ জোনাকিটা ' + selectedRoute + ' পেরিয়ে আবার উড়ে গেল');
+    return;
+  }
+  var btn = $('add-btn'); btn.disabled = true;
+  api('add_line', { id:claimed.id, claim_token:claimed.claim_token,
+                    district:$('catch-district').value, text:text,
+                    via:selectedRoute, hp:$('catch-hp').value })
+    .then(function(data){
+      toast(data.complete ? 'সাত লাইন পূর্ণ! কবিতাটা মালিকের কাছে ফিরে গেল ✦'
+                          : 'ধন্যবাদ ✦ জোনাকিটা আবার উড়ে গেল');
+      claimed = null;
+      $('claimed-box').style.display = 'none';
+      $('catch-text').value = ''; refreshCatchCounter();
+      loadStats();
+    })
+    .catch(function(err){ toast(err.message); })
+    .then(function(){ btn.disabled = false; });
+});
+
+$('report-btn').addEventListener('click', function(){
+  if (!claimed) return;
+  if (DEMO){ toast('ডেমোতে রিপোর্ট জমা হয় না'); return; }
+  api('report', { id:claimed.id })
+    .then(function(){ toast('রিপোর্ট পৌঁছেছে, ধন্যবাদ'); })
+    .catch(function(err){ toast(err.message); });
+});
+
+/* ================= আমার জোনাকি ================= */
+function progressHtml(n){
+  var html = '';
+  for (var i=0;i<TOTAL;i++) html += '<span class="'+(i<n?'on':'')+'"></span>';
+  return html;
+}
+function linesHtml(lines){
+  return (lines||[]).map(function(l){
+    return '<li><span class="dot"></span><div>'
+      + '<div class="what">'+esc(l.text)+'</div>'
+      + '<div class="where">'+esc(l.district)+' থেকে একজন অচেনা</div>'
+      + '</div></li>';
+  }).join('');
+}
+function renderMine(f){
+  var box = $('mine-box');
+  if (!f){
+    box.innerHTML = '<div class="empty">এখনো কোনো জোনাকি ছাড়োনি।<br>প্রথম কথাটা ছেড়ে দাও।</div>';
+    drawRoute([], 'gold');
+    return;
+  }
+  drawRoute(f.route, f.mood);
+  var done = f.status === 'complete' || f.lines.length >= TOTAL;
+  var statusText = done
+    ? 'সাত হাত ঘুরে কবিতাটা ফিরে এসেছে ✦'
+    : 'জোনাকিটা এখন উড়ছে — <b>' + bnNum(f.lines.length) + ' / ' + bnNum(TOTAL) + '</b> লাইন হয়েছে, '
+      + 'শেষ গেছে <b>' + esc(f.route[f.route.length-1].district) + '</b> দিয়ে।';
+  var html = '<div class="progress">' + progressHtml(f.lines.length) + '</div>'
+    + '<div class="status">' + statusText + '</div>'
+    + '<div class="chips">' + f.route.map(function(s){
+        return '<span class="chip">'+esc(s.district)+(s.via ? ' · '+esc(s.via) : '')+'</span>';
+      }).join('') + '</div>'
+    + '<ul class="lines">' + linesHtml(f.lines) + '</ul>';
+  if (done){
+    html += '<div class="poem"><div class="moon">🌙</div><h3>সাত অচেনা হাতের কবিতা</h3>'
+      + f.lines.map(function(l){ return '<p>'+esc(l.text)+'</p>'; }).join('')
+      + '<div class="route-line">' + f.route.map(function(s){ return esc(s.district); }).join(' → ')
+      + '<br>— জোনাকি</div></div>'
+      + '<button type="button" class="btn" id="copy-poem">কবিতাটা কপি করো</button>';
+  }
+  box.innerHTML = html;
+  var copyBtn = $('copy-poem');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    var text = f.lines.map(function(l){ return l.text; }).join('\n')
+      + '\n— ' + f.route.map(function(s){ return s.district; }).join(' → ') + ' · জোনাকি';
+    copyText(text, 'কবিতা কপি হয়েছে ✦');
+  });
+}
+
+function loadMine(manual){
+  if (DEMO){
+    var f = demoMine();
+    renderMine(f);
+    /* ডেমোতে অচেনারা ধীরে ধীরে লাইন যোগ করে */
+    clearInterval(demoTimer);
+    if (f && f.lines.length < TOTAL){
+      demoTimer = setInterval(function(){
+        var cur = demoMine();
+        if (!cur || cur.lines.length >= TOTAL){ clearInterval(demoTimer); return; }
+        var next = cur._pool[cur.lines.length - 1];
+        if (!next){ clearInterval(demoTimer); return; }
+        cur.route.push({district:next.district, via:['নদী','মাঠ','শহর'][cur.lines.length % 3]});
+        cur.lines.push(next);
+        cur.step = cur.lines.length;
+        if (cur.lines.length >= TOTAL) cur.status = 'complete';
+        saveDemoMine(cur);
+        if ($('view-mine').classList.contains('active')) renderMine(cur);
+        if (cur.status === 'complete'){ clearInterval(demoTimer); toast('কবিতাটা ফিরে এসেছে ✦'); }
+      }, 2600);
+    }
+    return;
+  }
+  api('get_mine', { secret:SECRET, id:localStorage.getItem('jonaki_my_id') || '' })
+    .then(function(data){
+      renderMine(data.fireflies && data.fireflies[0] ? data.fireflies[0] : null);
+      if (manual) toast('হালনাগাদ করা হয়েছে');
+    })
+    .catch(function(err){ if (manual) toast(err.message); });
+}
+$('refresh-btn').addEventListener('click', function(){ loadMine(true); loadStats(); });
+
+function copyText(text, okMsg){
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(function(){ toast(okMsg); })
+      .catch(function(){ fallbackCopy(text, okMsg); });
+  } else fallbackCopy(text, okMsg);
+}
+function fallbackCopy(text, okMsg){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); toast(okMsg); }
+  catch(e){ toast('কপি করা গেল না — লেখাটা চেপে ধরে কপি করো'); }
+  document.body.removeChild(ta);
+}
+$('copy-secret').addEventListener('click', function(){ copyText(SECRET, 'গোপন কোড কপি হয়েছে'); });
+</script>
+</body>
+</html>
