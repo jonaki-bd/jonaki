@@ -7,9 +7,11 @@
  *
  * অটো জোনাকি: ধরার মতো মানুষের জোনাকি না থাকলে (বা চাওয়া জেলা থেকে না থাকলে)
  * সিস্টেম নিজে একটা সুন্দর লাইন দিয়ে জোনাকি ছেড়ে দেয় (owner_hash = 'auto'),
- * যাতে কেউ খালি হাতে ফিরে না যায়। আর কোনো জোনাকি ৪ মিনিটের বেশি অপেক্ষায়
- * থাকলে বট এক ধাপ এগিয়ে দেয় (get_mine / stats ডাকলেই যাচাই হয়) —
- * ফলে প্রতিটা যাত্রা শেষ পর্যন্ত পৌঁছায়।
+ * যাতে কেউ খালি হাতে ফিরে না যায়। আর কোনো জোনাকি ২ মিনিটের বেশি অপেক্ষায়
+ * থাকলে বট এক ধাপ এগিয়ে দেয়; ১০ মিনিট পেরিয়ে গেলে বাকি সব লাইন একবারেই
+ * পূরণ করে কবিতাটা ফিরিয়ে দেয় — যাতে কারো মন খারাপ না হয়। যাচাই হয়
+ * get_mine / stats ডাকে, আর installJonakiTrigger() একবার চালালে প্রতি
+ * ৫ মিনিটের time-trigger-এও (সাইটে কেউ না এলেও)।
  *
  * ডিপ্লয়: Deploy → New deployment → Web app
  *   Execute as: Me | Who has access: Anyone
@@ -36,7 +38,8 @@ var TOTAL_LINES = 7;               // মূল লাইন + ৬ অচেন�
 var CLAIM_MINUTES = 10;            // ধরার পর লাইন যোগ করার সময়সীমা
 var REPORT_LIMIT = 3;              // এতবার রিপোর্ট হলে জোনাকি লুকিয়ে যাবে
 var STATS_SCAN_ROWS = 2000;        // stats-এর জন্য সাম্প্রতিক এত সারি দেখা হবে
-var BOT_DELAY_MINUTES = 4;         // এতক্ষণ অপেক্ষা করলে বট এক ধাপ এগিয়ে দেবে
+var BOT_DELAY_MINUTES = 2;         // এতক্ষণ অপেক্ষা করলে বট এক ধাপ এগিয়ে দেবে
+var BOT_COMPLETE_AFTER_MINUTES = 10; // এতক্ষণ উত্তর না পেলে বাকি সব লাইন একবারেই পূরণ
 var BOT_MAX_PER_CALL = 25;         // এক ডাকে সর্বোচ্চ এতগুলো জোনাকি এগোবে
 var AUTO_CREATE_HOURLY_CAP = 300;  // ঘণ্টায় সর্বোচ্চ এতগুলো অটো জোনাকি তৈরি হবে
 
@@ -460,11 +463,14 @@ function reportFirefly_(body) {
 }
 
 /**
- * বটের অগ্রগতি: অপেক্ষমাণ (বা মেয়াদ-শেষ claimed) জোনাকি BOT_DELAY_MINUTES-এর
- * বেশি সময় ধরে আটকে থাকলে একটা অটো লাইন যোগ করে এক ধাপ এগিয়ে দেয়।
- * প্রতি ডাকে প্রতি জোনাকি সর্বোচ্চ এক ধাপ; মোট সর্বোচ্চ BOT_MAX_PER_CALL।
- * কারো হাতে ধরা (মেয়াদ বাকি) / complete / hidden জোনাকি ছোঁয়া হয় না।
- * শুধু get_mine / stats থেকে ডাকা হয় (ওগুলো lock ধরে না, তাই deadlock নেই)।
+ * বটের অগ্রগতি (Hasan-এর নিয়ম): অপেক্ষমাণ (বা মেয়াদ-শেষ claimed) জোনাকি
+ * BOT_DELAY_MINUTES-এর বেশি থেমে থাকলে এক ধাপ এগিয়ে দেয়, যাতে আসল
+ * মানুষের উত্তর আগে সুযোগ পায়। কিন্তু শেষ হালনাগাদের পর
+ * BOT_COMPLETE_AFTER_MINUTES (১০ মিনিট) পেরিয়ে গেলে বাকি সব লাইন
+ * একবারেই পূরণ করে কবিতাটা সম্পূর্ণ করে দেয় — কারো মেসেজ যেন উত্তর
+ * ছাড়া পড়ে না থাকে। কারো হাতে ধরা (মেয়াদ বাকি) / complete / hidden
+ * জোনাকি ছোঁয়া হয় না। ডাকা হয় get_mine / stats থেকে এবং
+ * botProgressTrigger() time-trigger থেকে (ওগুলো lock ধরে না)।
  */
 function progressBots_() {
   var lock = LockService.getScriptLock();
@@ -474,6 +480,7 @@ function progressBots_() {
     var rows = readRows_(sheet);
     var nowMs = Date.now();
     var delayMs = BOT_DELAY_MINUTES * 60 * 1000;
+    var completeMs = BOT_COMPLETE_AFTER_MINUTES * 60 * 1000;
 
     // আজ (ঢাকার তারিখে) যেসব জেলা ইতিমধ্যে জ্বলেছে — বট সম্ভব হলে
     // নতুন জেলা বেছে নেবে, যাতে মানচিত্রে বেশি জেলা জ্বলে।
@@ -501,36 +508,72 @@ function progressBots_() {
     var progressed = 0;
     for (var i = 0; i < eligible.length && progressed < BOT_MAX_PER_CALL; i++) {
       var r = eligible[i];
-      var inRoute = {};
-      r.route.forEach(function (s) { inRoute[s.district] = true; });
-      var candidates = DISTRICTS.filter(function (d) { return !inRoute[d]; });
-      if (!candidates.length) continue;
-      var fresh = candidates.filter(function (d) { return !litToday[d]; });
-      var district = pickRandom_(fresh.length ? fresh : candidates);
+      var ageMs = nowMs - new Date(r.updated_at || r.created_at).getTime();
+      // ১০ মিনিট পেরোলে বাকি সব লাইন একবারেই; নইলে মাত্র এক ধাপ।
+      var target = ageMs > completeMs ? TOTAL_LINES : r.lines.length + 1;
+      var added = 0;
+      while (r.lines.length < target) {
+        var inRoute = {};
+        r.route.forEach(function (s) { inRoute[s.district] = true; });
+        var candidates = DISTRICTS.filter(function (d) { return !inRoute[d]; });
+        if (!candidates.length) break;
+        var fresh = candidates.filter(function (d) { return !litToday[d]; });
+        var district = pickRandom_(fresh.length ? fresh : candidates);
 
-      var existingTexts = {};
-      r.lines.forEach(function (l) { existingTexts[l.text] = true; });
-      var pool = CONTINUATION_LINES.filter(function (t) { return !existingTexts[t]; });
-      var text = pickRandom_(pool.length ? pool : CONTINUATION_LINES);
+        var existingTexts = {};
+        r.lines.forEach(function (l) { existingTexts[l.text] = true; });
+        // সম্ভব হলে ওই জেলার নিজের বার্তা (৫ শব্দের মধ্যে হলে), নইলে ধারাবাহিক লাইন।
+        var districtPool = (AUTO_MESSAGES[district] || []).filter(function (t) {
+          return !existingTexts[t] && t.split(/\s+/).filter(Boolean).length <= 5;
+        });
+        var pool = CONTINUATION_LINES.filter(function (t) { return !existingTexts[t]; });
+        var text = districtPool.length ? pickRandom_(districtPool)
+          : pickRandom_(pool.length ? pool : CONTINUATION_LINES);
 
-      var now = new Date().toISOString();
-      r.route.push({ district: district, via: pickRandom_(ROUTES) });
-      r.lines.push({ district: district, text: text, at: now });
+        var now = new Date().toISOString();
+        r.route.push({ district: district, via: pickRandom_(ROUTES) });
+        r.lines.push({ district: district, text: text, at: now });
+        litToday[district] = true;
+        added++;
+      }
+      if (!added) continue;
       var done = r.lines.length >= TOTAL_LINES;
       updateRow_(sheet, r._row, {
         status: done ? 'complete' : 'waiting',
         step: r.lines.length,
         route_json: JSON.stringify(r.route),
         lines_json: JSON.stringify(r.lines),
-        claim_token: '', claimed_at: '', updated_at: now
+        claim_token: '', claimed_at: '', updated_at: new Date().toISOString()
       });
-      litToday[district] = true;
       progressed++;
     }
     return progressed;
   } finally {
     lock.releaseLock();
   }
+}
+
+/** Time-trigger-এর handler: সাইটে কেউ না এলেও প্রতি ৫ মিনিটে বট এগোবে। */
+function botProgressTrigger() {
+  progressBots_();
+}
+
+/**
+ * একবার চালালেই যথেষ্ট: Apps Script editor থেকে এই function-টা Run করুন।
+ * botProgressTrigger-এর পুরনো trigger মুছে নতুন ৫-মিনিটের trigger বসায়
+ * (বারবার চালালেও একটাই থাকবে)।
+ */
+function installJonakiTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (trigger) {
+    if (trigger.getHandlerFunction() === 'botProgressTrigger') {
+      ScriptApp.deleteTrigger(trigger);
+    }
+  });
+  ScriptApp.newTrigger('botProgressTrigger')
+    .timeBased()
+    .everyMinutes(5)
+    .create();
+  return 'জোনাকির ৫-মিনিটের trigger চালু হয়েছে ✦';
 }
 
 /** stats চাওয়ার আগে আটকে থাকা জোনাকিগুলোকে এক ধাপ এগিয়ে দাও */
