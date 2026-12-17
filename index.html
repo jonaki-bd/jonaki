@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>জোনাকি — আপনার মনের কথা সাত জেলা ঘুরে কবিতা হয়ে ফিরবে</title>
 <meta name="description" content="আপনার মনের কথা লিখে দিন — সাত জেলার সাতজন অচেনা মানুষ তাতে নিজের কথা যোগ করে পাঠাবে, আর তা কবিতা হয়ে আপনার কাছেই ফিরে আসবে।">
-<script>try{var t=localStorage.getItem('jonaki-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('jonaki-theme');document.documentElement.dataset.theme=(t==='dawn'||t==='light')?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <style>
-  :root, :root[data-theme="night"]{
+  :root, :root[data-theme="dark"]{
     --bg:#070b1d; --bg2:#0d1330; --card:rgba(255,255,255,.055);
     --line:rgba(255,255,255,.12); --text:#f4f1e6; --muted:#b9bcd6;
     --gold:#ffd166; --gold2:#ffb703; --green:#7bf1a8; --pink:#ff8fab;
@@ -19,7 +19,7 @@
     --lit-fill:rgba(255,183,3,.36); --active-fill:rgba(255,183,3,.52);
     --dim-legend:rgba(38,52,116,.85); --moon:#ffe9b0; --sky-opacity:1;
   }
-  :root[data-theme="dawn"]{
+  :root[data-theme="light"]{
     --bg:#fdeed3; --bg2:#ffe3ba; --card:rgba(255,255,255,.66);
     --line:rgba(146,96,32,.22); --text:#3d2c14; --muted:#7d6440;
     --gold:#d97706; --gold2:#f59e0b; --green:#15803d; --pink:#db2777;
@@ -30,30 +30,6 @@
     --label-fill:#4a3a1a; --label-halo:rgba(255,250,240,.95);
     --lit-fill:rgba(245,158,11,.5); --active-fill:rgba(217,119,6,.65);
     --dim-legend:rgba(167,201,140,.8); --moon:#f59e0b; --sky-opacity:.25;
-  }
-  :root[data-theme="forest"]{
-    --bg:#04150d; --bg2:#07271a; --card:rgba(255,255,255,.05);
-    --line:rgba(167,243,208,.16); --text:#eaffea; --muted:#a8cbb0;
-    --gold:#b6f09c; --gold2:#4ade80; --green:#7bf1a8; --pink:#ff8fab;
-    --blue:#7cc7ff; --purple:#c39bff;
-    --logo-a:#ecfccb; --chip-text:#d9f99d; --on-accent:#052e16;
-    --field:rgba(0,0,0,.3); --tab-bg:rgba(6,32,20,.92); --toast-bg:#0a2e1c;
-    --district-fill:rgba(20,80,50,.55); --district-stroke:rgba(110,220,160,.4);
-    --label-fill:rgba(220,252,231,.85); --label-halo:rgba(4,21,13,.92);
-    --lit-fill:rgba(74,222,128,.34); --active-fill:rgba(74,222,128,.5);
-    --dim-legend:rgba(20,80,50,.85); --moon:#d9f99d; --sky-opacity:.8;
-  }
-  :root[data-theme="moon"]{
-    --bg:#050914; --bg2:#0a1638; --card:rgba(255,255,255,.055);
-    --line:rgba(165,200,255,.18); --text:#eaf2ff; --muted:#a9bde0;
-    --gold:#a5c8ff; --gold2:#60a5fa; --green:#7bf1a8; --pink:#ff8fab;
-    --blue:#7cc7ff; --purple:#c39bff;
-    --logo-a:#eff6ff; --chip-text:#bfdbfe; --on-accent:#0a1638;
-    --field:rgba(0,0,0,.28); --tab-bg:rgba(10,22,56,.92); --toast-bg:#101f4a;
-    --district-fill:rgba(30,60,140,.5); --district-stroke:rgba(147,197,253,.42);
-    --label-fill:rgba(219,234,254,.88); --label-halo:rgba(5,9,20,.92);
-    --lit-fill:rgba(96,165,250,.38); --active-fill:rgba(96,165,250,.55);
-    --dim-legend:rgba(30,60,140,.85); --moon:#bfdbfe; --sky-opacity:1;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -152,9 +128,27 @@
   .poem p{margin:7px 0; font-size:18.5px; line-height:1.65}
   .poem .route-line{margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.8}
   .empty{text-align:center; color:var(--muted); line-height:1.8; padding:18px 6px}
-  .secret-box{margin-top:16px; font-size:13px; color:var(--muted); line-height:1.7;
-    border:1px dashed var(--line); border-radius:14px; padding:12px 14px; word-break:break-all}
-  .secret-box code{color:var(--chip-text)}
+  .secret-box{margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.7;
+    border:1px dashed var(--line); border-radius:14px; padding:12px 14px}
+  .secret-box summary{cursor:pointer; font-weight:700; color:var(--text); list-style:none}
+  .secret-box summary::-webkit-details-marker{display:none}
+  .secret-box summary::after{content:' ▾'; color:var(--gold)}
+  .secret-box[open ] summary::after{content:' ▴'}
+  .secret-box p{margin:10px 0 0}
+  .secret-box code{display:block; margin-top:10px; color:var(--chip-text);
+    word-break:break-all; font-size:14px}
+  .secret-box .btn{margin-top:10px}
+  .secret-box input{width:100%; margin-top:12px; padding:12px 14px; font:inherit;
+    color:var(--text); background:var(--field); border:1px solid var(--line);
+    border-radius:12px; outline:none}
+  .secret-box input:focus{border-color:var(--gold)}
+  .mine-live{display:none; text-align:center; color:var(--muted); font-size:14px;
+    margin-top:12px; line-height:1.7}
+  .mine-live.on{display:block}
+  .mine-live i{display:inline-block; width:9px; height:9px; border-radius:50%;
+    background:var(--gold); margin-right:7px; vertical-align:1px;
+    box-shadow:0 0 10px 2px color-mix(in srgb, var(--gold) 75%, transparent);
+    animation:progPulse 2.2s ease-in-out infinite}
   #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:20;
     background:var(--toast-bg); color:var(--text); border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
     padding:13px 20px; border-radius:14px; font-size:15px; opacity:0; pointer-events:none;
@@ -165,7 +159,7 @@
   header{position:relative; overflow:visible}
     .sky{opacity:var(--sky-opacity)}
   .sky{position:absolute; inset:-14px -6px auto -6px; height:190px; pointer-events:none; z-index:-1}
-  .sky .moon{position:absolute; top:6px; right:26px; width:44px; height:44px; border-radius:50%;
+  .sky .moon{position:absolute; top:10px; right:88px; width:44px; height:44px; border-radius:50%;
     box-shadow:13px 5px 0 0 var(--moon); transform:rotate(-18deg);
     filter:drop-shadow(0 0 14px color-mix(in srgb, var(--moon) 60%, transparent))}
   .sky .star{position:absolute; border-radius:50%; background:#fff8e1;
@@ -216,11 +210,11 @@
   }
   /* থিম বাটন + ভূমিকা + ধাপ */
   .top-row{display:flex; justify-content:flex-end; margin-bottom:2px}
-  .theme-btn{appearance:none; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+  .theme-btn{appearance:none; font:inherit; font-size:21px; line-height:1; cursor:pointer;
+    width:46px; height:46px; display:inline-flex; align-items:center; justify-content:center;
     background:var(--card); color:var(--text); border:1px solid var(--line);
-    border-radius:999px; padding:9px 16px; backdrop-filter:blur(6px); transition:.2s}
-  .theme-btn:active{transform:scale(.97)}
-  .theme-btn b{color:var(--gold)}
+    border-radius:50%; padding:0; backdrop-filter:blur(6px); transition:.2s}
+  .theme-btn:active{transform:scale(.94)}
   .intro{max-width:500px; margin:14px auto 0; text-align:center; font-size:16.5px;
     line-height:1.85; color:var(--text)}
   .intro b{color:var(--gold)}
@@ -260,7 +254,7 @@
   <header>
     <div class="sky" id="sky" aria-hidden="true"><div class="moon"></div></div>
     <div class="top-row">
-      <button type="button" class="theme-btn" id="theme-btn" aria-label="থিম বদলান">🎨 থিম: <b id="theme-name">গভীর রাত</b></button>
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="হালকা থিম চালু করুন" title="থিম বদলান">🌙</button>
     </div>
     <div class="logo">জোনাকি</div>
     <p class="intro">নিচে আপনার মনের যেকোনো কথা লিখে দিন। আমরা সেটা পৌঁছে দেব <b>সাত জেলার সাতজন অচেনা মানুষের</b> কাছে — তারা আপনার কথার সঙ্গে নিজের কথা যোগ করে পাঠাবে, আর সেই কথাগুলো <b>কবিতা হয়ে</b> আবার আপনার কাছেই ফিরে আসবে। চাইলে আপনিও অন্যের মনের কথা পড়ে তাতে নিজের কথা যোগ করতে পারেন।</p>
@@ -390,12 +384,16 @@
     <div class="card">
       <h2>আমার জোনাকির যাত্রা</h2>
       <div id="mine-box"><div class="empty">আপনি এখনো কোনো জোনাকি ছাড়েননি।<br>প্রথম কথাটা ছেড়ে দিন।</div></div>
+      <div class="mine-live" id="mine-live"><i></i>জোনাকি উড়ছে… উত্তর এলে এখানেই দেখতে পাবেন</div>
       <button type="button" class="btn ghost" id="refresh-btn">↻ এখন কোথায় আছে দেখুন</button>
-      <div class="secret-box">
-        আপনার গোপন কোড (অন্য ফোনে যাত্রা দেখতে লাগবে, কাউকে দেবেন না):<br>
-        <code id="secret-code"></code>
-        <button type="button" class="btn ghost small" id="copy-secret">কোড কপি করুন</button>
-      </div>
+      <details class="secret-box">
+        <summary>অন্য ফোনে যাত্রা দেখতে চান?</summary>
+        <p>এই ফোনেই আপনার যাত্রা নিজে নিজে সেভ থাকে। অন্য ফোনে বা ব্রাউজার বদলালে শুধু তখনই কোডটা লাগবে — কাউকে দেবেন না।</p>
+        <button type="button" class="btn ghost small" id="reveal-secret">কোড দেখুন / কপি করুন</button>
+        <code id="secret-code" style="display:none"></code>
+        <input type="text" id="restore-code" placeholder="কোড বসিয়ে যাত্রা ফিরিয়ে আনুন" autocomplete="off" aria-label="কোড বসিয়ে যাত্রা ফিরিয়ে আনুন">
+        <button type="button" class="btn ghost small" id="restore-secret">কোড বসিয়ে যাত্রা ফিরিয়ে আনুন</button>
+      </details>
     </div>
   </section>
 
@@ -409,31 +407,20 @@
 <script src="config.js"></script>
 <script>
 "use strict";
-/* ================= থিম ================= */
-var THEMES = [
-  {id:'night',  name:'গভীর রাত'},
-  {id:'dawn',   name:'ভোর'},
-  {id:'forest', name:'সবুজ বন'},
-  {id:'moon',   name:'নীল জোছনা'}
-];
-function currentTheme(){
-  var id = document.documentElement.dataset.theme || 'night';
-  for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === id) return THEMES[i];
-  return THEMES[0];
+/* ================= থিম: শুধু রাত 🌙 / দিন ☀️ ================= */
+function isLightTheme(){ return document.documentElement.dataset.theme === 'light'; }
+function applyTheme(light, save){
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  var btn = document.getElementById('theme-btn');
+  if (btn){
+    btn.textContent = light ? '☀️' : '🌙';
+    btn.setAttribute('aria-label', light ? 'রাতের থিম চালু করুন' : 'হালকা থিম চালু করুন');
+  }
+  if (save){ try { localStorage.setItem('jonaki-theme', light ? 'light' : 'dark'); } catch(e){} }
 }
-function applyTheme(id, save){
-  document.documentElement.dataset.theme = id;
-  var t = currentTheme();
-  var nameEl = document.getElementById('theme-name');
-  if (nameEl) nameEl.textContent = t.name;
-  if (save){ try { localStorage.setItem('jonaki-theme', id); } catch(e){} }
-}
-applyTheme(currentTheme().id, false);
+applyTheme(isLightTheme(), false);
 document.getElementById('theme-btn').addEventListener('click', function(){
-  var cur = currentTheme(), idx = THEMES.indexOf(cur);
-  var next = THEMES[(idx + 1) % THEMES.length];
-  applyTheme(next.id, true);
-  toast('থিম: ' + next.name + ' ✦');
+  applyTheme(!isLightTheme(), true);
 });
 function themeGold(){
   return getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#ffd166';
@@ -478,7 +465,6 @@ var SECRET = localStorage.getItem('jonaki_secret');
 if (!SECRET){ SECRET = 'jnk-' + randomCode(24); localStorage.setItem('jonaki_secret', SECRET); }
 var CLIENT_ID = localStorage.getItem('jonaki_client');
 if (!CLIENT_ID){ CLIENT_ID = 'c-' + randomCode(16); localStorage.setItem('jonaki_client', CLIENT_ID); }
-$('secret-code').textContent = SECRET;
 
 function api(action, payload){
   payload = payload || {};
@@ -823,7 +809,8 @@ function showView(name){
   document.querySelectorAll('.view').forEach(function(v){
     v.classList.toggle('active', v.id === 'view-' + name);
   });
-  if (name === 'mine') loadMine(false);
+  if (name === 'mine'){ loadMine(false); updateMineAutoRefresh(); }
+  else updateMineAutoRefresh();
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -1070,15 +1057,33 @@ function linesHtml(lines){
       + '</div></li>';
   }).join('');
 }
+var mineIncomplete = false, mineTimer = null;
+function updateMineAutoRefresh(){
+  var live = $('mine-live');
+  var shouldRun = mineIncomplete && $('view-mine').classList.contains('active');
+  if (live) live.classList.toggle('on', !!shouldRun);
+  if (shouldRun && !mineTimer){
+    mineTimer = setInterval(function(){
+      if (!$('view-mine').classList.contains('active') || !mineIncomplete){
+        updateMineAutoRefresh(); return;
+      }
+      loadMine(false);
+    }, 30000);
+  } else if (!shouldRun && mineTimer){
+    clearInterval(mineTimer); mineTimer = null;
+  }
+}
 function renderMine(f){
   var box = $('mine-box');
   if (!f){
+    mineIncomplete = false; updateMineAutoRefresh();
     box.innerHTML = '<div class="empty">আপনি এখনো কোনো জোনাকি ছাড়েননি।<br>প্রথম কথাটা ছেড়ে দিন।</div>';
     drawRoute([], 'gold');
     return;
   }
   drawRoute(f.route, f.mood);
   var done = f.status === 'complete' || f.lines.length >= TOTAL;
+  mineIncomplete = !done; updateMineAutoRefresh();
   var statusText = done
     ? 'সাত হাত ঘুরে কবিতাটা ফিরে এসেছে ✦'
     : 'জোনাকিটা এখন উড়ছে — <b>' + bnNum(f.lines.length) + ' / ' + bnNum(TOTAL) + '</b> লাইন হয়েছে, '
@@ -1152,7 +1157,25 @@ function fallbackCopy(text, okMsg){
   catch(e){ toast('কপি করা গেল না — লেখাটা চেপে ধরে কপি করুন'); }
   document.body.removeChild(ta);
 }
-$('copy-secret').addEventListener('click', function(){ copyText(SECRET, 'গোপন কোড কপি হয়েছে'); });
+$('reveal-secret').addEventListener('click', function(){
+  var el = $('secret-code');
+  el.textContent = SECRET;
+  el.style.display = 'block';
+  copyText(SECRET, 'কোড কপি হয়েছে — যত্নে রাখুন');
+});
+$('restore-secret').addEventListener('click', function(){
+  var code = $('restore-code').value.trim();
+  if (code.length < 16){ toast('কোডটা ঠিকমতো বসান'); return; }
+  SECRET = code;
+  try {
+    localStorage.setItem('jonaki_secret', SECRET);
+    localStorage.removeItem('jonaki_my_id');
+  } catch(e){}
+  $('secret-code').style.display = 'none';
+  $('restore-code').value = '';
+  toast('যাত্রা ফিরিয়ে আনা হচ্ছে ✦');
+  loadMine(true);
+});
 </script>
 </body>
 </html>
