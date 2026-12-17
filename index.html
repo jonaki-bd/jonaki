@@ -3,14 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>জোনাকি — সাত অচেনা হাত ঘুরে তোমার কথাটা ফিরে আসবে</title>
-<meta name="description" content="না-বলা কথাটা সাত শব্দে লিখে জোনাকি ছেড়ে দাও। সাত জেলার সাতজন অচেনা মানুষের হাত ঘুরে সেটা কবিতা হয়ে ফিরে আসবে।">
+<title>জোনাকি — আপনার মনের কথা সাত জেলা ঘুরে কবিতা হয়ে ফিরবে</title>
+<meta name="description" content="আপনার মনের কথা লিখে দিন — সাত জেলার সাতজন অচেনা মানুষ তাতে নিজের কথা যোগ করে পাঠাবে, আর তা কবিতা হয়ে আপনার কাছেই ফিরে আসবে।">
+<script>try{var t=localStorage.getItem('jonaki-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <style>
-  :root{
+  :root, :root[data-theme="night"]{
     --bg:#070b1d; --bg2:#0d1330; --card:rgba(255,255,255,.055);
     --line:rgba(255,255,255,.12); --text:#f4f1e6; --muted:#b9bcd6;
     --gold:#ffd166; --gold2:#ffb703; --green:#7bf1a8; --pink:#ff8fab;
     --blue:#7cc7ff; --purple:#c39bff; --radius:20px;
+    --logo-a:#fff3c4; --chip-text:#ffe9b0; --on-accent:#3a2a00;
+    --field:rgba(0,0,0,.28); --tab-bg:rgba(13,19,48,.9); --toast-bg:#1b2350;
+    --district-fill:rgba(38,52,116,.55); --district-stroke:rgba(140,165,255,.38);
+    --label-fill:rgba(232,228,208,.85); --label-halo:rgba(7,11,29,.92);
+    --lit-fill:rgba(255,183,3,.36); --active-fill:rgba(255,183,3,.52);
+    --dim-legend:rgba(38,52,116,.85); --moon:#ffe9b0; --sky-opacity:1;
+  }
+  :root[data-theme="dawn"]{
+    --bg:#fdeed3; --bg2:#ffe3ba; --card:rgba(255,255,255,.66);
+    --line:rgba(146,96,32,.22); --text:#3d2c14; --muted:#7d6440;
+    --gold:#d97706; --gold2:#f59e0b; --green:#15803d; --pink:#db2777;
+    --blue:#0369a1; --purple:#7c3aed;
+    --logo-a:#92400e; --chip-text:#92400e; --on-accent:#fff7e6;
+    --field:rgba(255,255,255,.85); --tab-bg:rgba(255,248,235,.94); --toast-bg:#fff8ec;
+    --district-fill:rgba(167,201,140,.5); --district-stroke:rgba(96,128,66,.55);
+    --label-fill:#4a3a1a; --label-halo:rgba(255,250,240,.95);
+    --lit-fill:rgba(245,158,11,.5); --active-fill:rgba(217,119,6,.65);
+    --dim-legend:rgba(167,201,140,.8); --moon:#f59e0b; --sky-opacity:.25;
+  }
+  :root[data-theme="forest"]{
+    --bg:#04150d; --bg2:#07271a; --card:rgba(255,255,255,.05);
+    --line:rgba(167,243,208,.16); --text:#eaffea; --muted:#a8cbb0;
+    --gold:#b6f09c; --gold2:#4ade80; --green:#7bf1a8; --pink:#ff8fab;
+    --blue:#7cc7ff; --purple:#c39bff;
+    --logo-a:#ecfccb; --chip-text:#d9f99d; --on-accent:#052e16;
+    --field:rgba(0,0,0,.3); --tab-bg:rgba(6,32,20,.92); --toast-bg:#0a2e1c;
+    --district-fill:rgba(20,80,50,.55); --district-stroke:rgba(110,220,160,.4);
+    --label-fill:rgba(220,252,231,.85); --label-halo:rgba(4,21,13,.92);
+    --lit-fill:rgba(74,222,128,.34); --active-fill:rgba(74,222,128,.5);
+    --dim-legend:rgba(20,80,50,.85); --moon:#d9f99d; --sky-opacity:.8;
+  }
+  :root[data-theme="moon"]{
+    --bg:#050914; --bg2:#0a1638; --card:rgba(255,255,255,.055);
+    --line:rgba(165,200,255,.18); --text:#eaf2ff; --muted:#a9bde0;
+    --gold:#a5c8ff; --gold2:#60a5fa; --green:#7bf1a8; --pink:#ff8fab;
+    --blue:#7cc7ff; --purple:#c39bff;
+    --logo-a:#eff6ff; --chip-text:#bfdbfe; --on-accent:#0a1638;
+    --field:rgba(0,0,0,.28); --tab-bg:rgba(10,22,56,.92); --toast-bg:#101f4a;
+    --district-fill:rgba(30,60,140,.5); --district-stroke:rgba(147,197,253,.42);
+    --label-fill:rgba(219,234,254,.88); --label-halo:rgba(5,9,20,.92);
+    --lit-fill:rgba(96,165,250,.38); --active-fill:rgba(96,165,250,.55);
+    --dim-legend:rgba(30,60,140,.85); --moon:#bfdbfe; --sky-opacity:1;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html{scroll-behavior:smooth}
@@ -18,7 +61,7 @@
     margin:0; color:var(--text); min-height:100vh;
     font-family:"Noto Sans Bengali","Hind Siliguri","Baloo Da 2",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:
-      radial-gradient(900px 500px at 85% -10%, rgba(255,209,102,.14), transparent 60%),
+      radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%),
       radial-gradient(800px 600px at -10% 30%, rgba(124,199,255,.12), transparent 60%),
       linear-gradient(180deg,var(--bg2),var(--bg) 55%);
   }
@@ -26,17 +69,17 @@
   .wrap{position:relative; z-index:1; max-width:580px; margin:0 auto; padding:22px 16px 64px}
   header{text-align:center; padding:10px 0 4px}
   .logo{font-size:52px; font-weight:800; letter-spacing:.5px; line-height:1.1;
-    background:linear-gradient(92deg,#fff3c4,var(--gold) 45%,var(--gold2));
+    background:linear-gradient(92deg,var(--logo-a),var(--gold) 45%,var(--gold2));
     -webkit-background-clip:text; background-clip:text; color:transparent;
-    text-shadow:0 0 42px rgba(255,209,102,.0)}
+    text-shadow:none}
   .tagline{color:var(--muted); font-size:16px; margin:6px auto 0; max-width:420px; line-height:1.65}
   .stats{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:16px 0 4px}
   .pill{background:var(--card); border:1px solid var(--line); border-radius:999px;
     padding:7px 14px; font-size:13.5px; color:var(--muted)}
   .pill b{color:var(--gold); font-size:15px}
   .demo-banner{display:none; margin:14px auto 0; max-width:460px; text-align:center;
-    background:rgba(255,209,102,.12); border:1px dashed rgba(255,209,102,.55);
-    color:#ffe9b0; border-radius:14px; padding:9px 14px; font-size:14px; line-height:1.6}
+    background:color-mix(in srgb, var(--gold) 14%, transparent); border:1px dashed color-mix(in srgb, var(--gold) 60%, transparent);
+    color:var(--chip-text); border-radius:14px; padding:9px 14px; font-size:14px; line-height:1.6}
   .map-card{margin-top:18px; background:var(--card); border:1px solid var(--line);
     border-radius:var(--radius); padding:10px 6px 2px; backdrop-filter:blur(6px)}
   .map-card svg{width:100%; height:auto; display:block}
@@ -44,10 +87,10 @@
   nav.tabs{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin:18px 0 14px;
     position:sticky; top:10px; z-index:5}
   nav.tabs button{appearance:none; border:1px solid var(--line); cursor:pointer;
-    background:rgba(13,19,48,.88); color:var(--muted); border-radius:16px;
+    background:var(--tab-bg); color:var(--muted); border-radius:16px;
     padding:13px 4px; font:inherit; font-size:15.5px; font-weight:700; transition:.2s}
-  nav.tabs button.active{background:linear-gradient(180deg,#ffe29a,var(--gold));
-    color:#3a2a00; border-color:transparent; box-shadow:0 6px 24px rgba(255,183,3,.35)}
+  nav.tabs button.active{background:linear-gradient(180deg,var(--gold),var(--gold2));
+    color:var(--on-accent); border-color:transparent; box-shadow:0 6px 24px color-mix(in srgb, var(--gold2) 40%, transparent)}
   .view{display:none}
   .view.active{display:block; animation:fade .35s ease}
   @keyframes fade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -57,7 +100,7 @@
   .card p.hint{margin:0 0 16px; color:var(--muted); line-height:1.7; font-size:15px}
   label{display:block; font-size:14px; color:var(--muted); margin:16px 0 7px; font-weight:700}
   select,textarea,input[type=text]{width:100%; font:inherit; color:var(--text);
-    background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:14px;
+    background:var(--field); border:1px solid var(--line); border-radius:14px;
     padding:13px 14px; outline:none}
   select:focus,textarea:focus{border-color:var(--gold)}
   textarea{resize:vertical; min-height:74px; font-size:17px; line-height:1.6}
@@ -66,111 +109,149 @@
   .moods{display:flex; gap:10px}
   .mood{width:44px; height:44px; border-radius:50%; border:2px solid transparent; cursor:pointer;
     position:relative; transition:.15s}
-  .mood::after{content:""; position:absolute; inset:13px; border-radius:50%; background:#fff8e1;
+  .mood::after{content:""; position:absolute; inset:13px; border-radius:50%; background:var(--logo-a);
     box-shadow:0 0 18px 6px currentColor}
   .mood[data-mood=gold]{color:var(--gold)} .mood[data-mood=green]{color:var(--green)}
   .mood[data-mood=pink]{color:var(--pink)} .mood[data-mood=blue]{color:var(--blue)}
   .mood[data-mood=purple]{color:var(--purple)}
-  .mood.sel{border-color:#fff; transform:scale(1.12)}
+  .mood.sel{border-color:var(--text); transform:scale(1.12)}
   .routes{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px}
   .route{appearance:none; font:inherit; cursor:pointer; border-radius:14px; padding:12px 4px;
-    background:rgba(0,0,0,.28); border:1px solid var(--line); color:var(--muted); font-weight:700}
-  .route.sel{background:rgba(255,209,102,.18); border-color:var(--gold); color:#ffe9b0}
+    background:var(--field); border:1px solid var(--line); color:var(--muted); font-weight:700}
+  .route.sel{background:color-mix(in srgb, var(--gold) 20%, transparent); border-color:var(--gold); color:var(--chip-text)}
   .btn{display:block; width:100%; margin-top:20px; appearance:none; border:0; cursor:pointer;
     font:inherit; font-size:17px; font-weight:800; padding:16px; border-radius:16px;
-    background:linear-gradient(180deg,#ffe29a,var(--gold2)); color:#3a2a00;
-    box-shadow:0 10px 30px rgba(255,183,3,.35); transition:.15s}
+    background:linear-gradient(180deg,var(--gold),var(--gold2)); color:var(--on-accent);
+    box-shadow:0 10px 30px color-mix(in srgb, var(--gold2) 40%, transparent); transition:.15s}
   .btn:active{transform:scale(.985)}
   .btn:disabled{opacity:.45; box-shadow:none; cursor:not-allowed}
-  .btn.ghost{background:transparent; color:var(--gold); border:1px solid rgba(255,209,102,.5);
+  .btn.ghost{background:transparent; color:var(--gold); border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
     box-shadow:none; font-size:15px; padding:13px}
   .btn.small{width:auto; display:inline-block; padding:10px 18px; font-size:14.5px; margin-top:12px}
   .hp{position:absolute; left:-9999px; width:1px; height:1px; opacity:0}
   .lines{list-style:none; margin:14px 0 0; padding:0}
-  .lines li{display:flex; gap:12px; padding:11px 2px; border-bottom:1px dashed rgba(255,255,255,.09)}
+  .lines li{display:flex; gap:12px; padding:11px 2px; border-bottom:1px dashed var(--line)}
   .lines li:last-child{border-bottom:0}
   .dot{flex:0 0 auto; width:12px; height:12px; margin-top:7px; border-radius:50%;
-    background:var(--gold); box-shadow:0 0 14px 3px rgba(255,209,102,.65)}
+    background:var(--gold); box-shadow:0 0 14px 3px color-mix(in srgb, var(--gold) 65%, transparent)}
   .lines .where{font-size:12.5px; color:var(--muted)}
   .lines .what{font-size:17px; line-height:1.55}
   .progress{display:flex; gap:7px; justify-content:center; margin:14px 0 4px}
-  .progress span{width:13px; height:13px; border-radius:50%; border:1px solid rgba(255,209,102,.6)}
-  .progress span.on{background:var(--gold); box-shadow:0 0 12px 2px rgba(255,209,102,.7)}
+  .progress span{width:13px; height:13px; border-radius:50%; border:1px solid color-mix(in srgb, var(--gold) 65%, transparent)}
+  .progress span.on{background:var(--gold); box-shadow:0 0 12px 2px color-mix(in srgb, var(--gold) 70%, transparent)}
   .chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
   .chip{font-size:13px; padding:5px 11px; border-radius:999px;
-    background:rgba(255,209,102,.13); border:1px solid rgba(255,209,102,.35); color:#ffe9b0}
+    background:color-mix(in srgb, var(--gold) 15%, transparent); border:1px solid color-mix(in srgb, var(--gold) 40%, transparent); color:var(--chip-text)}
   .status{text-align:center; color:var(--muted); line-height:1.7; margin-top:10px}
   .status b{color:var(--text)}
   .poem{margin-top:18px; border-radius:var(--radius); padding:26px 22px; text-align:center;
-    background:linear-gradient(165deg,rgba(255,209,102,.16),rgba(124,199,255,.10) 60%,rgba(195,155,255,.14));
-    border:1px solid rgba(255,209,102,.45)}
+    background:linear-gradient(165deg,color-mix(in srgb, var(--gold) 18%, transparent),color-mix(in srgb, var(--blue) 12%, transparent) 60%,color-mix(in srgb, var(--purple) 16%, transparent));
+    border:1px solid color-mix(in srgb, var(--gold) 50%, transparent)}
   .poem .moon{font-size:30px}
-  .poem h3{margin:6px 0 14px; font-size:20px; color:#ffe9b0}
+  .poem h3{margin:6px 0 14px; font-size:20px; color:var(--chip-text)}
   .poem p{margin:7px 0; font-size:18.5px; line-height:1.65}
   .poem .route-line{margin-top:16px; font-size:13.5px; color:var(--muted); line-height:1.8}
   .empty{text-align:center; color:var(--muted); line-height:1.8; padding:18px 6px}
   .secret-box{margin-top:16px; font-size:13px; color:var(--muted); line-height:1.7;
     border:1px dashed var(--line); border-radius:14px; padding:12px 14px; word-break:break-all}
-  .secret-box code{color:#ffe9b0}
+  .secret-box code{color:var(--chip-text)}
   #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:20;
-    background:#1b2350; color:var(--text); border:1px solid rgba(255,209,102,.5);
+    background:var(--toast-bg); color:var(--text); border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
     padding:13px 20px; border-radius:14px; font-size:15px; opacity:0; pointer-events:none;
     transition:.3s; max-width:90vw; text-align:center; box-shadow:0 14px 40px rgba(0,0,0,.5)}
   #toast.show{opacity:1; transform:translate(-50%,0)}
   footer{text-align:center; color:var(--muted); font-size:13px; line-height:1.8; margin-top:34px}
   /* আকাশ: চাঁদ + ঝিকমিক তারা */
   header{position:relative; overflow:visible}
+    .sky{opacity:var(--sky-opacity)}
   .sky{position:absolute; inset:-14px -6px auto -6px; height:190px; pointer-events:none; z-index:-1}
   .sky .moon{position:absolute; top:6px; right:26px; width:44px; height:44px; border-radius:50%;
-    box-shadow:13px 5px 0 0 #ffe9b0; transform:rotate(-18deg);
-    filter:drop-shadow(0 0 14px rgba(255,233,176,.55))}
+    box-shadow:13px 5px 0 0 var(--moon); transform:rotate(-18deg);
+    filter:drop-shadow(0 0 14px color-mix(in srgb, var(--moon) 60%, transparent))}
   .sky .star{position:absolute; border-radius:50%; background:#fff8e1;
     animation:twinkle 2.8s ease-in-out infinite}
   @keyframes twinkle{0%,100%{opacity:.15; transform:scale(.7)}50%{opacity:.95; transform:scale(1.25)}}
   /* আসল মানচিত্র */
   .map-tools{display:flex; justify-content:flex-end; padding:2px 10px 0}
   .map-zoom{appearance:none; font:inherit; font-size:13px; font-weight:700; cursor:pointer;
-    background:rgba(255,209,102,.12); color:#ffe9b0; border:1px solid rgba(255,209,102,.45);
+    background:color-mix(in srgb, var(--gold) 14%, transparent); color:var(--chip-text); border:1px solid color-mix(in srgb, var(--gold) 50%, transparent);
     border-radius:999px; padding:7px 14px}
   .map-scroll{overflow:auto; -webkit-overflow-scrolling:touch; border-radius:14px}
   .map-scroll svg{width:100%; height:auto; display:block; transition:width .35s ease}
   .map-scroll.zoomed{max-height:74vh}
   .map-scroll.zoomed svg{width:215%; max-width:none}
-  .district{fill:rgba(38,52,116,.55); stroke:rgba(140,165,255,.38); stroke-width:1;
+  .district{fill:var(--district-fill); stroke:var(--district-stroke); stroke-width:1;
     stroke-linejoin:round; cursor:pointer; transition:fill .6s ease, stroke .6s ease}
-  .district:hover{stroke:rgba(255,209,102,.85)}
-  .district.lit{fill:rgba(255,183,3,.36); stroke:rgba(255,209,102,.8)}
-  .district.active{fill:rgba(255,183,3,.52); stroke:#ffd166; stroke-width:1.5}
-  .district.on-route{stroke:#fff3c4; stroke-width:1.8}
-  .district-label{fill:rgba(232,228,208,.82); font-weight:600; text-anchor:middle;
-    paint-order:stroke; stroke:rgba(7,11,29,.92); stroke-width:3px; pointer-events:none;
+  .district:hover{stroke:var(--gold)}
+  .district.lit{fill:var(--lit-fill); stroke:color-mix(in srgb, var(--gold) 85%, transparent)}
+  .district.active{fill:var(--active-fill); stroke:var(--gold); stroke-width:1.5}
+  .district.on-route{stroke:var(--logo-a); stroke-width:1.8}
+    .district-label{fill:var(--label-fill); font-weight:600; text-anchor:middle;
+    paint-order:stroke; stroke:var(--label-halo); stroke-width:3px; pointer-events:none;
     font-family:inherit}
-  .district-label.lit{fill:#ffe9b0}
+  .district-label.lit{fill:var(--chip-text)}
   #route-line{stroke-dasharray:2 9; animation:routeflow 1.1s linear infinite}
   @keyframes routeflow{to{stroke-dashoffset:-11}}
   .map-legend{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
     color:var(--muted); font-size:12.5px; padding:0 10px 4px}
   .map-legend i{display:inline-block; width:11px; height:11px; border-radius:3px; margin-left:5px;
-    vertical-align:-1px; border:1px solid rgba(255,209,102,.6)}
-  .map-legend .lg-lit{background:rgba(255,183,3,.55)}
-  .map-legend .lg-active{background:rgba(255,183,3,.9); box-shadow:0 0 8px 2px rgba(255,209,102,.7)}
-  .map-legend .lg-dim{background:rgba(38,52,116,.8); border-color:rgba(140,165,255,.4)}
-  .auto-note{display:none; margin-top:14px; text-align:center; color:#ffe9b0; font-size:14.5px;
-    background:rgba(255,209,102,.10); border:1px dashed rgba(255,209,102,.5);
+    vertical-align:-1px; border:1px solid color-mix(in srgb, var(--gold) 65%, transparent)}
+  .map-legend .lg-lit{background:var(--lit-fill)}
+  .map-legend .lg-active{background:var(--active-fill); box-shadow:0 0 8px 2px color-mix(in srgb, var(--gold) 70%, transparent)}
+  .map-legend .lg-dim{background:var(--dim-legend); border-color:var(--district-stroke)}
+  .auto-note{display:none; margin-top:14px; text-align:center; color:var(--chip-text); font-size:14.5px;
+    background:color-mix(in srgb, var(--gold) 12%, transparent); border:1px dashed color-mix(in srgb, var(--gold) 55%, transparent);
     border-radius:14px; padding:10px 14px; line-height:1.6}
   /* অগ্রগতির জোনাকি */
   .progress span{transition:.3s}
   .progress span.on{animation:progPulse 2.2s ease-in-out infinite}
-  @keyframes progPulse{0%,100%{box-shadow:0 0 8px 1px rgba(255,209,102,.55)}
-    50%{box-shadow:0 0 16px 5px rgba(255,209,102,.9)}}
-  .poem{box-shadow:0 18px 44px rgba(0,0,0,.4), inset 0 0 60px rgba(255,209,102,.08)}
-  .poem .moon{text-shadow:0 0 22px rgba(255,233,176,.9)}
+  @keyframes progPulse{0%,100%{box-shadow:0 0 8px 1px color-mix(in srgb, var(--gold) 55%, transparent)}
+    50%{box-shadow:0 0 16px 5px color-mix(in srgb, var(--gold) 90%, transparent)}}
+  .poem{box-shadow:0 18px 44px rgba(0,0,0,.25), inset 0 0 60px color-mix(in srgb, var(--gold) 10%, transparent)}
+  .poem .moon{text-shadow:0 0 22px color-mix(in srgb, var(--moon) 90%, transparent)}
   @media (prefers-reduced-motion: reduce){
     .sky .star,.progress span.on,#route-line{animation:none}
     html{scroll-behavior:auto}
     .view.active{animation:none}
   }
-  @media (max-width:420px){ .logo{font-size:44px} .card{padding:18px 15px} }
+  /* থিম বাটন + ভূমিকা + ধাপ */
+  .top-row{display:flex; justify-content:flex-end; margin-bottom:2px}
+  .theme-btn{appearance:none; font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+    background:var(--card); color:var(--text); border:1px solid var(--line);
+    border-radius:999px; padding:9px 16px; backdrop-filter:blur(6px); transition:.2s}
+  .theme-btn:active{transform:scale(.97)}
+  .theme-btn b{color:var(--gold)}
+  .intro{max-width:500px; margin:14px auto 0; text-align:center; font-size:16.5px;
+    line-height:1.85; color:var(--text)}
+  .intro b{color:var(--gold)}
+  .step-chips{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+  .step-chip{display:inline-flex; align-items:center; gap:7px; font-size:13.5px; font-weight:700;
+    background:var(--card); border:1px solid var(--line); border-radius:999px; padding:7px 13px}
+  .step-chip i{display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px;
+    border-radius:50%; background:linear-gradient(180deg,var(--gold),var(--gold2));
+    color:var(--on-accent); font-style:normal; font-size:12.5px; font-weight:800}
+  .step-chips .arr{color:var(--gold); font-weight:800; align-self:center}
+  nav.tabs{background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:6px; gap:6px; backdrop-filter:blur(8px)}
+  nav.tabs button{border:0; background:transparent; border-radius:14px; padding:13px 2px; font-size:14.5px; line-height:1.35}
+  .step-block{border:1px solid var(--line); border-radius:16px; padding:16px 15px 18px;
+    margin-top:14px; background:color-mix(in srgb, var(--card) 60%, transparent)}
+  .step-head{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+  .step-num{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width:27px; height:27px; border-radius:50%; font-weight:800; font-size:14.5px;
+    background:linear-gradient(180deg,var(--gold),var(--gold2)); color:var(--on-accent);
+    box-shadow:0 4px 14px color-mix(in srgb, var(--gold2) 45%, transparent)}
+  .step-title{font-size:16.5px; font-weight:800}
+  .step-block label{margin-top:12px}
+  .step-block label:first-of-type{margin-top:0}
+  .step-block .btn{margin-top:4px}
+  .field-row{display:grid; grid-template-columns:1fr; gap:0}
+  .hint-small{font-size:13.5px; color:var(--muted); line-height:1.65; margin:8px 0 0}
+  #route-line{stroke:var(--gold)}
+  #fly-dot{fill:var(--logo-a)}
+  .amb circle, #active-pulses circle, #route-trail circle{fill:var(--gold)}
+  @media (max-width:420px){ .logo{font-size:44px} .card{padding:18px 15px}
+    .intro{font-size:15.5px} nav.tabs button{font-size:14.5px} }
 </style>
 </head>
 <body>
@@ -178,20 +259,28 @@
 <div class="wrap">
   <header>
     <div class="sky" id="sky" aria-hidden="true"><div class="moon"></div></div>
+    <div class="top-row">
+      <button type="button" class="theme-btn" id="theme-btn" aria-label="থিম বদলান">🎨 থিম: <b id="theme-name">গভীর রাত</b></button>
+    </div>
     <div class="logo">জোনাকি</div>
-    <p class="tagline">তোমার না-বলা কথাটা সাতজন অচেনা মানুষের হাত ঘুরে কবিতা হয়ে ফিরে আসবে।</p>
+    <p class="intro">নিচে আপনার মনের যেকোনো কথা লিখে দিন। আমরা সেটা পৌঁছে দেব <b>সাত জেলার সাতজন অচেনা মানুষের</b> কাছে — তারা আপনার কথার সঙ্গে নিজের কথা যোগ করে পাঠাবে, আর সেই কথাগুলো <b>কবিতা হয়ে</b> আবার আপনার কাছেই ফিরে আসবে। চাইলে আপনিও অন্যের মনের কথা পড়ে তাতে নিজের কথা যোগ করতে পারেন।</p>
+    <div class="step-chips" aria-hidden="true">
+      <span class="step-chip"><i>১</i> লিখুন</span><span class="arr" aria-hidden="true">→</span>
+      <span class="step-chip"><i>২</i> সাত জেলা ঘুরবে</span><span class="arr" aria-hidden="true">→</span>
+      <span class="step-chip"><i>৩</i> কবিতা হয়ে ফিরবে</span>
+    </div>
     <div class="stats">
       <span class="pill">আজ রাতে জ্বলেছে <b id="stat-lit">—</b> / ৬৪ জেলা</span>
       <span class="pill">মোট জোনাকি <b id="stat-total">—</b></span>
     </div>
     <div class="demo-banner" id="demo-banner">
-      ডেমো মোড চলছে — অচেনা মানুষগুলো সাজানো। আসল সার্ভার যুক্ত হলে সত্যিকারের মানুষ লাইন যোগ করবে।
+      ডেমো মোড চলছে — অচেনা মানুষগুলো সাজানো। আসল সার্ভার যুক্ত হলে সত্যিকারের মানুষ কথা যোগ করবে।
     </div>
   </header>
 
   <section class="map-card" aria-label="বাংলাদেশের মানচিত্র">
     <div class="map-tools">
-      <button type="button" class="map-zoom" id="map-zoom" aria-pressed="false">মানচিত্র বড় করো</button>
+      <button type="button" class="map-zoom" id="map-zoom" aria-pressed="false">মানচিত্র বড় করুন</button>
     </div>
     <div class="map-scroll" id="map-scroll">
     <svg id="bd-map" viewBox="0 0 570 800" role="img" aria-label="রাতের বাংলাদেশের ৬৪ জেলা, জ্বলজ্বলে জেলা">
@@ -216,64 +305,82 @@
       <span><i class="lg-active"></i>এখন জোনাকি উড়ছে</span>
       <span><i class="lg-dim"></i>এখনো ঘুমিয়ে</span>
     </div>
-    <div class="map-caption" id="map-caption">প্রতিটা আলো একটা জেলা। জেলায় ছুঁলে সেখানকার জোনাকি খুঁজতে পারবে। তোমার জোনাকি কোন পথে যাবে, কেউ জানে না।</div>
+    <div class="map-caption" id="map-caption">প্রতিটা আলো একটা জেলা। কোনো জেলায় ছুঁলে সেখানকার জোনাকি খুঁজতে পারবেন। আপনার জোনাকি কোন পথে যাবে, কেউ জানে না।</div>
   </section>
 
   <nav class="tabs" aria-label="মূল মেনু">
-    <button type="button" data-view="write" class="active">✦ জোনাকি ছাড়ো</button>
-    <button type="button" data-view="catch">✦ জোনাকি ধরো</button>
+    <button type="button" data-view="write" class="active">✦ জোনাকি ছাড়ুন</button>
+    <button type="button" data-view="catch">✦ জোনাকি ধরুন</button>
     <button type="button" data-view="mine">✦ আমার জোনাকি</button>
   </nav>
 
   <!-- লেখার পর্দা -->
   <section class="view active" id="view-write">
     <div class="card">
-      <h2>না-বলা কথাটা ছেড়ে দাও</h2>
-      <p class="hint">সর্বোচ্চ <b>৭ শব্দে</b> লিখো। নাম নেই, প্রোফাইল নেই। ছয়জন অচেনা মানুষ ছয় জেলা থেকে এক লাইন করে যোগ করবে — তারপর কবিতাটা তোমার কাছে ফিরবে।</p>
-      <label for="write-district">তুমি কোন জেলা থেকে ছাড়ছো?</label>
-      <select id="write-district"></select>
-      <label>জোনাকির রঙ বেছে নাও</label>
-      <div class="moods" id="moods" role="radiogroup" aria-label="জোনাকির রঙ">
-        <button type="button" class="mood sel" data-mood="gold" aria-label="সোনালি"></button>
-        <button type="button" class="mood" data-mood="green" aria-label="সবুজ"></button>
-        <button type="button" class="mood" data-mood="pink" aria-label="গোলাপি"></button>
-        <button type="button" class="mood" data-mood="blue" aria-label="নীল"></button>
-        <button type="button" class="mood" data-mood="purple" aria-label="বেগুনি"></button>
+      <h2>আপনার মনের কথা ছেড়ে দিন</h2>
+      <p class="hint">নাম নেই, প্রোফাইল নেই। সর্বোচ্চ <b>৭ শব্দে</b> লিখুন — ছয়জন অচেনা মানুষ ছয় জেলা থেকে এক লাইন করে যোগ করবে, তারপর কবিতাটা আপনার কাছে ফিরবে।</p>
+      <div class="step-block">
+        <div class="step-head"><span class="step-num">১</span><span class="step-title">আপনার কথা লিখুন</span></div>
+        <textarea id="write-text" maxlength="120" placeholder="যেমন: মা, এবার ঈদে বাড়ি ফিরতে পারবো না" aria-label="আপনার মনের কথা"></textarea>
+        <div class="counter" id="write-counter">০ / ৭ শব্দ</div>
       </div>
-      <label for="write-text">তোমার না-বলা কথা</label>
-      <textarea id="write-text" maxlength="120" placeholder="যেমন: মা, এবার ঈদে বাড়ি ফিরতে পারবো না"></textarea>
-      <div class="counter" id="write-counter">০ / ৭ শব্দ</div>
-      <input class="hp" type="text" id="write-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="button" class="btn" id="write-btn">জোনাকি ছেড়ে দাও ✦</button>
+      <div class="step-block">
+        <div class="step-head"><span class="step-num">২</span><span class="step-title">জেলা ও রঙ বেছে নিন</span></div>
+        <label for="write-district">আপনি কোন জেলা থেকে ছাড়ছেন?</label>
+        <select id="write-district"></select>
+        <label>জোনাকির রঙ</label>
+        <div class="moods" id="moods" role="radiogroup" aria-label="জোনাকির রঙ">
+          <button type="button" class="mood sel" data-mood="gold" aria-label="সোনালি"></button>
+          <button type="button" class="mood" data-mood="green" aria-label="সবুজ"></button>
+          <button type="button" class="mood" data-mood="pink" aria-label="গোলাপি"></button>
+          <button type="button" class="mood" data-mood="blue" aria-label="নীল"></button>
+          <button type="button" class="mood" data-mood="purple" aria-label="বেগুনি"></button>
+        </div>
+      </div>
+      <div class="step-block">
+        <div class="step-head"><span class="step-num">৩</span><span class="step-title">উড়িয়ে দিন</span></div>
+        <input class="hp" type="text" id="write-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="button" class="btn" id="write-btn">জোনাকি ছেড়ে দিন ✦</button>
+        <p class="hint-small">ছাড়ার পর ‘আমার জোনাকি’ অংশে দেখতে পারবেন সেটা এখন কোন জেলায় আছে।</p>
+      </div>
     </div>
   </section>
 
   <!-- ধরার পর্দা -->
   <section class="view" id="view-catch">
     <div class="card">
-      <h2>কারো জোনাকি ধরো</h2>
-      <p class="hint">অচেনা কারো না-বলা কথা তোমার জেলায় এসেছে। সর্বোচ্চ <b>৫ শব্দে</b> এক লাইন যোগ করে আবার উড়িয়ে দাও। ধরার পর ১০ মিনিট সময় পাবে।</p>
-      <label for="catch-district">তুমি কোন জেলা থেকে ধরছো?</label>
-      <select id="catch-district"></select>
-      <label for="catch-from">কোন জেলার জোনাকি ধরতে চাও?</label>
-      <select id="catch-from"></select>
-      <button type="button" class="btn" id="claim-btn">একটা জোনাকি ধরো</button>
+      <h2>অন্যের মনের কথা ধরুন</h2>
+      <p class="hint">অচেনা কারো মনের কথা আপনার জেলায় এসেছে। সর্বোচ্চ <b>৫ শব্দে</b> নিজের এক লাইন যোগ করে আবার উড়িয়ে দিন। ধরার পর ১০ মিনিট সময় পাবেন।</p>
+      <div class="step-block">
+        <div class="step-head"><span class="step-num">১</span><span class="step-title">জেলা বেছে নিন</span></div>
+        <label for="catch-district">আপনি কোন জেলা থেকে ধরছেন?</label>
+        <select id="catch-district"></select>
+        <label for="catch-from">কোন জেলার জোনাকি ধরতে চান? <span style="font-weight:400">(না বাছলে যেকোনো জেলার)</span></label>
+        <select id="catch-from"></select>
+      </div>
+      <div class="step-block">
+        <div class="step-head"><span class="step-num">২</span><span class="step-title">জোনাকি খুঁজুন</span></div>
+        <button type="button" class="btn" id="claim-btn">জোনাকি খুঁজুন ✦</button>
+      </div>
       <div id="claimed-box" style="display:none">
         <div class="auto-note" id="auto-note">✦ এটা জোনাকির নিজের ছাড়া কথা</div>
-        <div class="progress" id="claim-progress"></div>
-        <ul class="lines" id="claim-lines"></ul>
-        <label for="catch-text">তোমার লাইন (সর্বোচ্চ ৫ শব্দ)</label>
-        <textarea id="catch-text" maxlength="90" placeholder="যেমন: বৃষ্টি শেষে আকাশ পরিষ্কার হয়"></textarea>
-        <div class="counter" id="catch-counter">০ / ৫ শব্দ</div>
-        <label>পরের পথ কোনটা হবে?</label>
-        <div class="routes" id="routes">
-          <button type="button" class="route" data-route="নদী">🌊 নদী</button>
-          <button type="button" class="route sel" data-route="মাঠ">🌾 মাঠ</button>
-          <button type="button" class="route" data-route="শহর">🏙️ শহর</button>
+        <div class="step-block">
+          <div class="step-head"><span class="step-num">৩</span><span class="step-title">আপনার লাইন যোগ করুন</span></div>
+          <div class="progress" id="claim-progress"></div>
+          <ul class="lines" id="claim-lines"></ul>
+          <label for="catch-text">আপনার লাইন (সর্বোচ্চ ৫ শব্দ)</label>
+          <textarea id="catch-text" maxlength="90" placeholder="যেমন: বৃষ্টি শেষে আকাশ পরিষ্কার হয়"></textarea>
+          <div class="counter" id="catch-counter">০ / ৫ শব্দ</div>
+          <label>পরের পথ কোনটা হবে?</label>
+          <div class="routes" id="routes">
+            <button type="button" class="route" data-route="নদী">🌊 নদী</button>
+            <button type="button" class="route sel" data-route="মাঠ">🌾 মাঠ</button>
+            <button type="button" class="route" data-route="শহর">🏙️ শহর</button>
+          </div>
+          <input class="hp" type="text" id="catch-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="button" class="btn" id="add-btn">লাইন যোগ করে উড়িয়ে দিন</button>
+          <button type="button" class="btn ghost" id="report-btn">এই লেখাটা আপত্তিকর — রিপোর্ট করুন</button>
         </div>
-        <input class="hp" type="text" id="catch-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="button" class="btn" id="add-btn">লাইন যোগ করে উড়িয়ে দাও</button>
-        <button type="button" class="btn ghost" id="report-btn">এই লেখাটা আপত্তিকর — রিপোর্ট করো</button>
       </div>
     </div>
   </section>
@@ -282,19 +389,19 @@
   <section class="view" id="view-mine">
     <div class="card">
       <h2>আমার জোনাকির যাত্রা</h2>
-      <div id="mine-box"><div class="empty">এখনো কোনো জোনাকি ছাড়োনি।<br>প্রথম কথাটা ছেড়ে দাও।</div></div>
-      <button type="button" class="btn ghost" id="refresh-btn">↻ এখন কোথায় আছে দেখো</button>
+      <div id="mine-box"><div class="empty">আপনি এখনো কোনো জোনাকি ছাড়েননি।<br>প্রথম কথাটা ছেড়ে দিন।</div></div>
+      <button type="button" class="btn ghost" id="refresh-btn">↻ এখন কোথায় আছে দেখুন</button>
       <div class="secret-box">
-        তোমার গোপন কোড (অন্য ফোনে যাত্রা দেখতে লাগবে, কাউকে দিও না):<br>
+        আপনার গোপন কোড (অন্য ফোনে যাত্রা দেখতে লাগবে, কাউকে দেবেন না):<br>
         <code id="secret-code"></code>
-        <button type="button" class="btn ghost small" id="copy-secret">কোড কপি করো</button>
+        <button type="button" class="btn ghost small" id="copy-secret">কোড কপি করুন</button>
       </div>
     </div>
   </section>
 
   <footer>
     জোনাকি — নাম ছাড়া, প্রোফাইল ছাড়া, শুধু কথা আর আলো।<br>
-    ব্যক্তিগত তথ্য, ফোন নম্বর বা লিংক লিখো না।
+    ব্যক্তিগত তথ্য, ফোন নম্বর বা লিংক লিখবেন না।
   </footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -302,6 +409,35 @@
 <script src="config.js"></script>
 <script>
 "use strict";
+/* ================= থিম ================= */
+var THEMES = [
+  {id:'night',  name:'গভীর রাত'},
+  {id:'dawn',   name:'ভোর'},
+  {id:'forest', name:'সবুজ বন'},
+  {id:'moon',   name:'নীল জোছনা'}
+];
+function currentTheme(){
+  var id = document.documentElement.dataset.theme || 'night';
+  for (var i=0;i<THEMES.length;i++) if (THEMES[i].id === id) return THEMES[i];
+  return THEMES[0];
+}
+function applyTheme(id, save){
+  document.documentElement.dataset.theme = id;
+  var t = currentTheme();
+  var nameEl = document.getElementById('theme-name');
+  if (nameEl) nameEl.textContent = t.name;
+  if (save){ try { localStorage.setItem('jonaki-theme', id); } catch(e){} }
+}
+applyTheme(currentTheme().id, false);
+document.getElementById('theme-btn').addEventListener('click', function(){
+  var cur = currentTheme(), idx = THEMES.indexOf(cur);
+  var next = THEMES[(idx + 1) % THEMES.length];
+  applyTheme(next.id, true);
+  toast('থিম: ' + next.name + ' ✦');
+});
+function themeGold(){
+  return getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#ffd166';
+}
 /* ================= ধ্রুবক ================= */
 var DISTRICTS = ['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','টাঙ্গাইল','কিশোরগঞ্জ','মানিকগঞ্জ','মুন্সীগঞ্জ','নরসিংদী',
 'ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','ময়মনসিংহ','জামালপুর','নেত্রকোণা','শেরপুর',
@@ -438,7 +574,7 @@ function isBanned(text){
   return false;
 }
 /* FILTER-END */
-var FILTER_MSG = 'এই কথাটা জোনাকির আলোয় মানায় না — একটু নরম করে লিখো ✦';
+var FILTER_MSG = 'এই কথাটা জোনাকির আলোয় মানায় না — একটু নরম করে লিখুন ✦';
 
 /* ================= মানচিত্র ================= */
 var litSet = {}, activeSet = {};
@@ -464,7 +600,7 @@ function buildMap(){
       var d = p.dataset.district, sel = $('catch-from');
       if (sel) sel.value = d;
       localStorage.setItem('jonaki_from_district', d);
-      toast(d + ' জেলার জোনাকি খুঁজবে ✦');
+      toast(d + ' জেলার জোনাকি খুঁজবেন ✦');
     });
   });
 }
@@ -561,9 +697,9 @@ function initAmbient(){
   if (REDUCED_MOTION) return;
   var g = $('ambient'), html = '';
   for (var i = 0; i < 3; i++){
-    html += '<g class="amb"><circle class="amb-trail" r="2" fill="#ffd166" opacity=".18"/>'
-          + '<circle class="amb-trail" r="2.6" fill="#ffd166" opacity=".3"/>'
-          + '<circle class="amb-trail" r="3.2" fill="#ffd166" opacity=".45"/>'
+    html += '<g class="amb"><circle class="amb-trail" r="2" opacity=".18"/>'
+          + '<circle class="amb-trail" r="2.6" opacity=".3"/>'
+          + '<circle class="amb-trail" r="3.2" opacity=".45"/>'
           + '<circle class="amb-head" r="4" fill="#fff3c4" filter="url(#soft)"/></g>';
   }
   g.innerHTML = html;
@@ -575,7 +711,7 @@ function initAmbient(){
   });
   var trailG = $('route-trail'), th = '';
   for (var j = 0; j < 5; j++)
-    th += '<circle r="' + (2 + j * .7) + '" fill="#ffd166" opacity="' + (.12 + j * .09) + '"/>';
+    th += '<circle r="' + (2 + j * .7) + '" opacity="' + (.12 + j * .09) + '"/>';
   trailG.innerHTML = th;
   requestAnimationFrame(mapTick);
 }
@@ -631,7 +767,7 @@ function mapTick(now){
 /* মানচিত্র বড়/ছোট */
 $('map-zoom').addEventListener('click', function(){
   var box = $('map-scroll'), zoomed = box.classList.toggle('zoomed');
-  this.textContent = zoomed ? 'মানচিত্র ছোট করো' : 'মানচিত্র বড় করো';
+  this.textContent = zoomed ? 'মানচিত্র ছোট করুন' : 'মানচিত্র বড় করুন';
   this.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
   if (zoomed) setTimeout(function(){
     box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
@@ -652,11 +788,13 @@ $('map-zoom').addEventListener('click', function(){
   }
   addEventListener('resize', resize); resize();
   if (REDUCED_MOTION){ /* স্থির আলো, নড়াচড়া নয় */
-    bugs.forEach(function(b){ ctx.beginPath(); ctx.fillStyle = 'rgba(255,209,102,.5)';
+    var gold = themeGold();
+    bugs.forEach(function(b){ ctx.beginPath(); ctx.globalAlpha = .5; ctx.fillStyle = gold;
       ctx.arc(b.x, b.y, b.r, 0, 6.29); ctx.fill(); });
     return;
   }
   (function tick(t){
+    var gold = themeGold();
     ctx.clearRect(0,0,W,H);
     bugs.forEach(function(b){
       b.x += b.vx + Math.sin(t/1600 + b.ph)*.12;
@@ -665,11 +803,11 @@ $('map-zoom').addEventListener('click', function(){
       if (b.y<-8) b.y=H+8; if (b.y>H+8) b.y=-8;
       var glow = .35 + .65*Math.abs(Math.sin(t/900 + b.ph));
       ctx.beginPath();
-      ctx.fillStyle = 'rgba(255,209,102,'+(.75*glow)+')';
-      ctx.shadowColor = 'rgba(255,183,3,.9)'; ctx.shadowBlur = 12*glow;
+      ctx.globalAlpha = .75*glow; ctx.fillStyle = gold;
+      ctx.shadowColor = gold; ctx.shadowBlur = 12*glow;
       ctx.arc(b.x, b.y, b.r, 0, 6.29); ctx.fill();
     });
-    ctx.shadowBlur = 0;
+    ctx.shadowBlur = 0; ctx.globalAlpha = 1;
     requestAnimationFrame(tick);
   })(0);
 })();
@@ -794,7 +932,7 @@ function saveDemoMine(f){ localStorage.setItem('jonaki_demo_mine', JSON.stringif
 $('write-btn').addEventListener('click', function(){
   var district = $('write-district').value;
   var text = $('write-text').value.trim();
-  if (!text) return toast('আগে না-বলা কথাটা লিখো');
+  if (!text) return toast('আগে আপনার মনের কথাটা লিখুন');
   if (wordCount(text) > 7) return toast('সর্বোচ্চ ৭ শব্দ লেখা যাবে');
   if (isBanned(text)) return toast(FILTER_MSG);
 
@@ -822,7 +960,7 @@ $('write-btn').addEventListener('click', function(){
       loadStats(); showView('mine');
     })
     .catch(function(err){ toast(err.message); })
-    .then(function(){ btn.disabled = false; btn.textContent = 'জোনাকি ছেড়ে দাও ✦'; });
+    .then(function(){ btn.disabled = false; btn.textContent = 'জোনাকি ছেড়ে দিন ✦'; });
 });
 
 /* ================= জোনাকি ধরা ================= */
@@ -831,7 +969,7 @@ $('claim-btn').addEventListener('click', function(){
   var district = $('catch-district').value;
   var fromDistrict = $('catch-from').value; /* '' মানে যেকোনো জেলা */
   if (fromDistrict && fromDistrict === district)
-    return toast('নিজের জেলার জোনাকি ধরা যায় না — অন্য জেলা বেছে নাও');
+    return toast('নিজের জেলার জোনাকি ধরা যায় না — অন্য জেলা বেছে নিন');
   if (DEMO){
     var pool = DEMO_POOL.filter(function(p){
       return p.district !== district && p.district !== fromDistrict;
@@ -865,10 +1003,10 @@ $('claim-btn').addEventListener('click', function(){
       if (!data.firefly) return toast(data.message || 'এখন ধরার মতো জোনাকি নেই');
       claimed = data.firefly;
       renderClaimed();
-      toast('ধরেছো! ১০ মিনিটের মধ্যে লাইন যোগ করো');
+      toast('ধরেছেন! ১০ মিনিটের মধ্যে লাইন যোগ করুন');
     })
     .catch(function(err){ toast(err.message); })
-    .then(function(){ btn.disabled = false; btn.textContent = 'একটা জোনাকি ধরো'; });
+    .then(function(){ btn.disabled = false; btn.textContent = 'জোনাকি খুঁজুন ✦'; });
 });
 
 function renderClaimed(){
@@ -881,9 +1019,9 @@ function renderClaimed(){
 }
 
 $('add-btn').addEventListener('click', function(){
-  if (!claimed) return toast('আগে একটা জোনাকি ধরো');
+  if (!claimed) return toast('আগে একটা জোনাকি ধরুন');
   var text = $('catch-text').value.trim();
-  if (!text) return toast('তোমার লাইনটা লিখো');
+  if (!text) return toast('আপনার লাইনটা লিখুন');
   if (wordCount(text) > 5) return toast('সর্বোচ্চ ৫ শব্দ লেখা যাবে');
   if (isBanned(text)) return toast(FILTER_MSG);
 
@@ -935,7 +1073,7 @@ function linesHtml(lines){
 function renderMine(f){
   var box = $('mine-box');
   if (!f){
-    box.innerHTML = '<div class="empty">এখনো কোনো জোনাকি ছাড়োনি।<br>প্রথম কথাটা ছেড়ে দাও।</div>';
+    box.innerHTML = '<div class="empty">আপনি এখনো কোনো জোনাকি ছাড়েননি।<br>প্রথম কথাটা ছেড়ে দিন।</div>';
     drawRoute([], 'gold');
     return;
   }
@@ -956,7 +1094,7 @@ function renderMine(f){
       + f.lines.map(function(l){ return '<p>'+esc(l.text)+'</p>'; }).join('')
       + '<div class="route-line">' + f.route.map(function(s){ return esc(s.district); }).join(' → ')
       + '<br>— জোনাকি</div></div>'
-      + '<button type="button" class="btn" id="copy-poem">কবিতাটা কপি করো</button>';
+      + '<button type="button" class="btn" id="copy-poem">কবিতাটা কপি করুন</button>';
   }
   box.innerHTML = html;
   var copyBtn = $('copy-poem');
@@ -1011,7 +1149,7 @@ function fallbackCopy(text, okMsg){
   ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); toast(okMsg); }
-  catch(e){ toast('কপি করা গেল না — লেখাটা চেপে ধরে কপি করো'); }
+  catch(e){ toast('কপি করা গেল না — লেখাটা চেপে ধরে কপি করুন'); }
   document.body.removeChild(ta);
 }
 $('copy-secret').addEventListener('click', function(){ copyText(SECRET, 'গোপন কোড কপি হয়েছে'); });
